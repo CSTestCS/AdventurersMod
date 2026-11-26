@@ -1,0 +1,37 @@
+{
+  "morphology": {
+    "en_us": {
+      "verbs": {
+        "be": ["was", "been"], "have": ["had", "had"], "do": ["did", "done"], "go": ["went", "gone"], "see": ["saw", "seen"],
+        "come": ["came", "come"], "take": ["took", "taken"], "make": ["made", "made"], "know": ["knew", "known"], "think": ["thought", "thought"],
+        "find": ["found", "found"], "give": ["gave", "given"], "tell": ["told", "told"], "say": ["said", "said"], "get": ["got", "gotten"],
+        "run": ["ran", "run"], "fight": ["fought", "fought"], "hear": ["heard", "heard"], "leave": ["left", "left"], "lose": ["lost", "lost"],
+        "bring": ["brought", "brought"], "buy": ["bought", "bought"], "build": ["built", "built"], "eat": ["ate", "eaten"], "fall": ["fell", "fallen"],
+        "feel": ["felt", "felt"], "hold": ["held", "held"], "keep": ["kept", "kept"], "mean": ["meant", "meant"], "meet": ["met", "met"],
+        "pay": ["paid", "paid"], "put": ["put", "put"], "sell": ["sold", "sold"], "send": ["sent", "sent"], "sit": ["sat", "sat"],
+        "sleep": ["slept", "slept"], "speak": ["spoke", "spoken"], "spend": ["spent", "spent"], "stand": ["stood", "stood"], "steal": ["stole", "stolen"],
+        "swim": ["swam", "swum"], "teach": ["taught", "taught"], "win": ["won", "won"], "write": ["wrote", "written"], "break": ["broke", "broken"],
+        "choose": ["chose", "chosen"], "drink": ["drank", "drunk"], "drive": ["drove", "driven"], "forget": ["forgot", "forgotten"], "grow": ["grew", "grown"],
+        "hide": ["hid", "hidden"], "ride": ["rode", "ridden"], "rise": ["rose", "risen"], "shake": ["shook", "shaken"], "sing": ["sang", "sung"],
+        "wake": ["woke", "woken"], "wear": ["wore", "worn"], "dig": ["dug", "dug"], "hit": ["hit", "hit"], "hurt": ["hurt", "hurt"], "let": ["let", "let"],
+        "set": ["set", "set"], "shoot": ["shot", "shot"], "bite": ["bit", "bitten"], "catch": ["caught", "caught"], "light": ["lit", "lit"],
+        "strike": ["struck", "struck"], "throw": ["threw", "thrown"], "fly": ["flew", "flown"], "draw": ["drew", "drawn"], "begin": ["began", "begun"],
+        "slay": ["slew", "slain"], "flee": ["fled", "fled"], "lead": ["led", "led"], "seek": ["sought", "sought"], "understand": ["understood", "understood"],
+        "freeze": ["froze", "frozen"], "lie": ["lay", "lain"], "mine": ["mined", "mined"], "become": ["became", "become"], "forgive": ["forgave", "forgiven"],
+        "bleed": ["bled", "bled"], "feed": ["fed", "fed"], "dream": ["dreamed", "dreamed"], "burn": ["burned", "burned"], "smell": ["smelled", "smelled"],
+        "can't stand": ["couldn't stand", "couldn't stand"], "overhear": ["overheard", "overheard"], "spot": ["spotted", "spotted"], "trade": ["traded", "traded"]
+      },
+      "nouns": {
+        "wolf": "wolves", "sheep": "sheep", "person": "people", "child": "children", "fish": "fish", "mouse": "mice", "man": "men", "woman": "women",
+        "silverfish": "silverfish", "cod": "cod", "salmon": "salmon", "deer": "deer", "foot": "feet", "tooth": "teeth", "goose": "geese",
+        "axolotl": "axolotls", "ox": "oxen", "knife": "knives", "leaf": "leaves", "life": "lives", "thief": "thieves", "shelf": "shelves",
+        "pickaxe": "pickaxes", "armor": "armor", "gold": "gold", "iron": "iron", "glass": "glass", "squid": "squid", "bandit": "bandits"
+      },
+      "uncountable": ["food", "wood", "stone", "iron", "gold", "coal", "dirt", "sand", "gravel", "lava", "water", "meat", "bread", "wheat", "loot",
+        "treasure", "armor", "gear", "money", "copper", "redstone", "news", "advice", "help", "work", "cobblestone", "netherite", "lapis", "quartz",
+        "information", "rain", "snow", "string", "leather", "wool", "glass", "clay", "obsidian", "honey", "milk", "equipment"],
+      "an": ["hour", "honest", "honor", "heir", "herb"],
+      "a": ["uni", "use", "usu", "eu", "one", "once", "ewe"]
+    }
+  }
+}

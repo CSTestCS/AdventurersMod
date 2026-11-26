@@ -1,0 +1,2346 @@
+{
+ "constructions": [
+  {
+   "id": "greet.hello",
+   "accepts": "greet",
+   "family": "greet_hello",
+   "parts": [
+    {
+     "lex": "greet.hello"
+    },
+    {
+     "addr": "",
+     "sep": ",",
+     "opt": 0.6,
+     "optStyle": {
+      "warmth": 0.7
+     }
+    }
+   ]
+  },
+  {
+   "id": "greet.time",
+   "accepts": "greet",
+   "family": "greet_time",
+   "guards": {
+    "situation.morning": "true"
+   },
+   "parts": [
+    {
+     "lex": "greet.time"
+    },
+    {
+     "addr": "",
+     "sep": ",",
+     "opt": 0.5
+    }
+   ]
+  },
+  {
+   "id": "greet.time_evening",
+   "accepts": "greet",
+   "family": "greet_time",
+   "guards": {
+    "situation.evening": "true"
+   },
+   "parts": [
+    {
+     "lex": "greet.time"
+    },
+    {
+     "addr": "",
+     "sep": ",",
+     "opt": 0.5
+    }
+   ]
+  },
+  {
+   "id": "greet.familiar",
+   "accepts": "greet",
+   "family": "greet_familiar",
+   "guards": {
+    "rel.familiarity": ">0.4",
+    "rel.hostility": "<0.4"
+   },
+   "style": {
+    "warmth": 0.8
+   },
+   "parts": [
+    {
+     "lex": "greet.familiar"
+    },
+    {
+     "text": ","
+    },
+    {
+     "addr": ""
+    }
+   ]
+  },
+  {
+   "id": "greet.name_first",
+   "accepts": "greet",
+   "family": "greet_familiar",
+   "requires": [
+    "named_listener"
+   ],
+   "guards": {
+    "rel.familiarity": ">0.5",
+    "rel.affection": ">0.5"
+   },
+   "mood": "exclaim",
+   "parts": [
+    {
+     "name": "@listener"
+    },
+    {
+     "break": "",
+     "mood": "exclaim"
+    },
+    {
+     "lex": "greet.familiar"
+    }
+   ],
+   "style": {
+    "warmth": 0.9,
+    "energy": 0.7
+   }
+  },
+  {
+   "id": "greet.wary",
+   "accepts": "greet",
+   "family": "greet_wary",
+   "weight": 0.5,
+   "guards": {
+    "rel.stranger": "true",
+    "style.warmth": "<0.45",
+    "mood.fear": ">0.25"
+   },
+   "mood": "question",
+   "style": {
+    "warmth": 0.2,
+    "hostility": 0.4,
+    "fear": 0.5
+   },
+   "parts": [
+    {
+     "lex": "greet.wary_q"
+    }
+   ]
+  },
+  {
+   "id": "greet.terse",
+   "accepts": "greet",
+   "family": "greet_terse",
+   "style": {
+    "verbosity": 0.0,
+    "warmth": 0.2
+   },
+   "parts": [
+    {
+     "lex": "greet.terse"
+    }
+   ]
+  },
+  {
+   "id": "farewell.plain",
+   "accepts": "farewell",
+   "family": "farewell",
+   "parts": [
+    {
+     "lex": "farewell.bye"
+    },
+    {
+     "addr": "",
+     "sep": ",",
+     "opt": 0.4
+    }
+   ]
+  },
+  {
+   "id": "react.exclaim",
+   "accepts": "react",
+   "family": "react",
+   "mood": "exclaim",
+   "parts": [
+    {
+     "lex": "react.$emotion"
+    }
+   ]
+  },
+  {
+   "id": "react.trail",
+   "accepts": "react",
+   "family": "react_trail",
+   "mood": "trail",
+   "guards": {
+    "emotion": [
+     "sadness",
+     "grief",
+     "fear"
+    ]
+   },
+   "style": {
+    "energy": 0.2
+   },
+   "parts": [
+    {
+     "lex": "react.$emotion"
+    }
+   ]
+  },
+  {
+   "id": "assert.plain",
+   "accepts": "assert",
+   "family": "assert_plain",
+   "requires": [
+    "prop"
+   ],
+   "parts": [
+    {
+     "clause": "content"
+    }
+   ]
+  },
+  {
+   "id": "assert.hedged",
+   "accepts": "assert",
+   "family": "assert_hedge",
+   "requires": [
+    "prop"
+   ],
+   "guards": {
+    "certainty": [
+     "LIKELY",
+     "SUSPECT",
+     "DOUBT"
+    ]
+   },
+   "style": {
+    "hedging": 0.6
+   },
+   "parts": [
+    {
+     "hedge": "auto"
+    },
+    {
+     "clause": "content"
+    }
+   ]
+  },
+  {
+   "id": "assert.hedged_tail",
+   "accepts": "assert",
+   "family": "assert_hedge_tail",
+   "requires": [
+    "prop"
+   ],
+   "guards": {
+    "certainty": [
+     "LIKELY",
+     "SUSPECT"
+    ]
+   },
+   "style": {
+    "hedging": 0.5,
+    "formality": 0.3
+   },
+   "parts": [
+    {
+     "clause": "content"
+    },
+    {
+     "text": ","
+    },
+    {
+     "hedge": "hedge.tail.$certainty"
+    }
+   ]
+  },
+  {
+   "id": "assert.reported",
+   "accepts": "assert",
+   "family": "assert_evidential",
+   "requires": [
+    "prop"
+   ],
+   "guards": {
+    "source": [
+     "REPORTED",
+     "CULTURAL"
+    ]
+   },
+   "parts": [
+    {
+     "evidential": ""
+    },
+    {
+     "clause": "content",
+     "form": "that"
+    }
+   ]
+  },
+  {
+   "id": "assert.inferred",
+   "accepts": "assert",
+   "family": "assert_evidential",
+   "requires": [
+    "prop"
+   ],
+   "guards": {
+    "source": [
+     "INFERRED",
+     "ASSUMED"
+    ]
+   },
+   "parts": [
+    {
+     "evidential": ""
+    },
+    {
+     "clause": "content"
+    }
+   ]
+  },
+  {
+   "id": "assert.emphatic",
+   "accepts": "assert",
+   "family": "assert_emphatic",
+   "requires": [
+    "prop"
+   ],
+   "guards": {
+    "certainty": "SURE",
+    "style.assertive": ">0.5"
+   },
+   "style": {
+    "assertive": 0.8,
+    "energy": 0.6
+   },
+   "parts": [
+    {
+     "clause": "content"
+    },
+    {
+     "text": ","
+    },
+    {
+     "lex": "hedge.tail.sure"
+    }
+   ],
+   "weight": 0.4
+  },
+  {
+   "id": "assert.marker",
+   "accepts": "assert",
+   "family": "assert_marker",
+   "requires": [
+    "prop"
+   ],
+   "guards": {
+    "first": "true"
+   },
+   "style": {
+    "verbosity": 0.6
+   },
+   "parts": [
+    {
+     "marker": "well"
+    },
+    {
+     "clause": "content"
+    }
+   ]
+  },
+  {
+   "id": "assert.because",
+   "accepts": "assert",
+   "family": "assert_because",
+   "requires": [
+    "prop",
+    "rel:cause"
+   ],
+   "style": {
+    "eloquence": 0.5,
+    "verbosity": 0.5
+   },
+   "parts": [
+    {
+     "clause": "content"
+    },
+    {
+     "absorb": "cause"
+    }
+   ]
+  },
+  {
+   "id": "assert.so",
+   "accepts": "assert",
+   "family": "assert_so",
+   "requires": [
+    "prop",
+    "rel:consequence"
+   ],
+   "parts": [
+    {
+     "clause": "content"
+    },
+    {
+     "absorb": "consequence"
+    }
+   ]
+  },
+  {
+   "id": "assert.and",
+   "accepts": "assert",
+   "family": "assert_and",
+   "requires": [
+    "prop",
+    "rel:elaboration"
+   ],
+   "style": {
+    "verbosity": 0.7
+   },
+   "parts": [
+    {
+     "clause": "content"
+    },
+    {
+     "absorb": "elaboration"
+    }
+   ]
+  },
+  {
+   "id": "assert.reminder",
+   "accepts": "assert",
+   "family": "assert_reminder",
+   "requires": [
+    "prop"
+   ],
+   "guards": {
+    "reminder": "true"
+   },
+   "parts": [
+    {
+     "text": "Like I said,"
+    },
+    {
+     "clause": "content"
+    }
+   ]
+  },
+  {
+   "id": "warn.attention",
+   "accepts": "warn",
+   "family": "warn_attention",
+   "requires": [
+    "prop"
+   ],
+   "guards": {
+    "certainty": "SURE"
+   },
+   "style": {
+    "urgency": 0.8,
+    "directness": 0.7
+   },
+   "parts": [
+    {
+     "lex": "warn.attention"
+    },
+    {
+     "break": "",
+     "mood": "exclaim"
+    },
+    {
+     "clause": "content"
+    }
+   ]
+  },
+  {
+   "id": "warn.careful",
+   "accepts": "warn",
+   "family": "warn_careful",
+   "requires": [
+    "prop"
+   ],
+   "guards": {
+    "certainty": "SURE"
+   },
+   "style": {
+    "warmth": 0.6
+   },
+   "parts": [
+    {
+     "lex": "warn.attention"
+    },
+    {
+     "text": ","
+    },
+    {
+     "clause": "content"
+    }
+   ]
+  },
+  {
+   "id": "warn.listen",
+   "accepts": "warn",
+   "family": "warn_listen",
+   "requires": [
+    "prop"
+   ],
+   "guards": {
+    "certainty": [
+     "SURE",
+     "LIKELY"
+    ]
+   },
+   "style": {
+    "directness": 0.7,
+    "verbosity": 0.4
+   },
+   "parts": [
+    {
+     "marker": "listen"
+    },
+    {
+     "hedge": "auto",
+     "opt": 0.9
+    },
+    {
+     "clause": "content"
+    }
+   ]
+  },
+  {
+   "id": "warn.addr",
+   "accepts": "warn",
+   "family": "warn_addr",
+   "requires": [
+    "prop",
+    "listener"
+   ],
+   "guards": {
+    "certainty": "SURE"
+   },
+   "parts": [
+    {
+     "addr": ""
+    },
+    {
+     "text": ","
+    },
+    {
+     "clause": "content"
+    }
+   ]
+  },
+  {
+   "id": "warn.formal",
+   "accepts": "warn",
+   "family": "warn_formal",
+   "requires": [
+    "prop"
+   ],
+   "guards": {
+    "style.formality": ">0.55",
+    "certainty": "SURE"
+   },
+   "style": {
+    "formality": 0.85
+   },
+   "parts": [
+    {
+     "lex": "warn.lead_formal"
+    },
+    {
+     "clause": "content"
+    }
+   ]
+  },
+  {
+   "id": "warn.hedged",
+   "accepts": "warn",
+   "family": "warn_hedged",
+   "requires": [
+    "prop"
+   ],
+   "guards": {
+    "certainty": [
+     "LIKELY",
+     "SUSPECT",
+     "DOUBT"
+    ]
+   },
+   "style": {
+    "hedging": 0.7
+   },
+   "parts": [
+    {
+     "lex": "warn.attention"
+    },
+    {
+     "text": "\u2014"
+    },
+    {
+     "hedge": "auto"
+    },
+    {
+     "clause": "content"
+    }
+   ]
+  },
+  {
+   "id": "warn.reported",
+   "accepts": "warn",
+   "family": "warn_reported",
+   "requires": [
+    "prop"
+   ],
+   "guards": {
+    "source": [
+     "REPORTED",
+     "CULTURAL"
+    ]
+   },
+   "parts": [
+    {
+     "lex": "warn.attention"
+    },
+    {
+     "text": "\u2014"
+    },
+    {
+     "evidential": ""
+    },
+    {
+     "clause": "content",
+     "form": "that"
+    }
+   ]
+  },
+  {
+   "id": "warn.tail",
+   "accepts": "warn",
+   "family": "warn_tail",
+   "requires": [
+    "prop"
+   ],
+   "guards": {
+    "certainty": "SURE"
+   },
+   "style": {
+    "verbosity": 0.5
+   },
+   "parts": [
+    {
+     "clause": "content"
+    },
+    {
+     "break": ""
+    },
+    {
+     "lex": "warn.tail"
+    }
+   ]
+  },
+  {
+   "id": "warn.because",
+   "accepts": "warn",
+   "family": "warn_because",
+   "requires": [
+    "prop",
+    "rel:evidence"
+   ],
+   "style": {
+    "verbosity": 0.6
+   },
+   "parts": [
+    {
+     "clause": "content"
+    },
+    {
+     "absorb": "evidence"
+    }
+   ]
+  },
+  {
+   "id": "warn.urgent",
+   "accepts": "warn",
+   "family": "warn_urgent",
+   "requires": [
+    "prop"
+   ],
+   "guards": {
+    "situation.urgency": ">0.6",
+    "certainty": [
+     "SURE",
+     "LIKELY"
+    ]
+   },
+   "mood": "exclaim",
+   "parts": [
+    {
+     "clause": "content",
+     "brief": "true"
+    }
+   ]
+  },
+  {
+   "id": "evidence.plain",
+   "accepts": "evidence",
+   "family": "evidence_plain",
+   "requires": [
+    "prop"
+   ],
+   "parts": [
+    {
+     "clause": "content"
+    }
+   ]
+  },
+  {
+   "id": "evidence.myself",
+   "accepts": "evidence",
+   "family": "evidence_myself",
+   "requires": [
+    "prop"
+   ],
+   "guards": {
+    "source": "FIRSTHAND",
+    "pos": "after"
+   },
+   "tags": [
+    "connective"
+   ],
+   "parts": [
+    {
+     "clause": "content"
+    },
+    {
+     "text": "\u2014 with my own eyes"
+    }
+   ]
+  },
+  {
+   "id": "evidence.story",
+   "accepts": "evidence",
+   "family": "evidence_story",
+   "requires": [
+    "prop"
+   ],
+   "guards": {
+    "pos": "before"
+   },
+   "style": {
+    "verbosity": 0.7
+   },
+   "parts": [
+    {
+     "lex": "narrate.lead"
+    },
+    {
+     "clause": "content"
+    }
+   ]
+  },
+  {
+   "id": "evidence.hedged",
+   "accepts": "evidence",
+   "family": "evidence_hedged",
+   "requires": [
+    "prop"
+   ],
+   "guards": {
+    "certainty": [
+     "LIKELY",
+     "SUSPECT",
+     "DOUBT"
+    ]
+   },
+   "parts": [
+    {
+     "hedge": "auto"
+    },
+    {
+     "clause": "content"
+    }
+   ]
+  },
+  {
+   "id": "evidence.reported",
+   "accepts": "evidence",
+   "family": "evidence_reported",
+   "requires": [
+    "prop"
+   ],
+   "guards": {
+    "source": [
+     "REPORTED",
+     "CULTURAL"
+    ]
+   },
+   "parts": [
+    {
+     "evidential": ""
+    },
+    {
+     "clause": "content",
+     "form": "that"
+    }
+   ]
+  },
+  {
+   "id": "explain.plain",
+   "accepts": "explain",
+   "family": "explain_plain",
+   "requires": [
+    "prop"
+   ],
+   "parts": [
+    {
+     "clause": "content"
+    }
+   ]
+  },
+  {
+   "id": "explain.because",
+   "accepts": "explain",
+   "family": "explain_because",
+   "requires": [
+    "prop"
+   ],
+   "guards": {
+    "pos": "after"
+   },
+   "tags": [
+    "connective"
+   ],
+   "parts": [
+    {
+     "text": "That's because"
+    },
+    {
+     "clause": "content"
+    }
+   ]
+  },
+  {
+   "id": "explain.hedged",
+   "accepts": "explain",
+   "family": "explain_hedged",
+   "requires": [
+    "prop"
+   ],
+   "guards": {
+    "certainty": [
+     "LIKELY",
+     "SUSPECT",
+     "DOUBT"
+    ]
+   },
+   "parts": [
+    {
+     "hedge": "auto"
+    },
+    {
+     "clause": "content"
+    }
+   ]
+  },
+  {
+   "id": "explain.reported",
+   "accepts": "explain",
+   "family": "explain_reported",
+   "requires": [
+    "prop"
+   ],
+   "guards": {
+    "source": [
+     "REPORTED",
+     "CULTURAL"
+    ]
+   },
+   "parts": [
+    {
+     "evidential": ""
+    },
+    {
+     "clause": "content",
+     "form": "that"
+    }
+   ]
+  },
+  {
+   "id": "consequence.plain",
+   "accepts": "consequence",
+   "family": "consequence",
+   "requires": [
+    "prop"
+   ],
+   "parts": [
+    {
+     "clause": "content"
+    }
+   ]
+  },
+  {
+   "id": "consequence.hedged",
+   "accepts": "consequence",
+   "family": "consequence_hedged",
+   "requires": [
+    "prop"
+   ],
+   "guards": {
+    "certainty": [
+     "LIKELY",
+     "SUSPECT",
+     "DOUBT"
+    ]
+   },
+   "parts": [
+    {
+     "hedge": "auto"
+    },
+    {
+     "clause": "content"
+    }
+   ]
+  },
+  {
+   "id": "elaborate.plain",
+   "accepts": "elaborate",
+   "family": "elaborate",
+   "requires": [
+    "prop"
+   ],
+   "parts": [
+    {
+     "clause": "content"
+    }
+   ]
+  },
+  {
+   "id": "elaborate.hedged",
+   "accepts": "elaborate",
+   "family": "elaborate_hedged",
+   "requires": [
+    "prop"
+   ],
+   "guards": {
+    "certainty": [
+     "LIKELY",
+     "SUSPECT",
+     "DOUBT"
+    ]
+   },
+   "parts": [
+    {
+     "hedge": "auto"
+    },
+    {
+     "clause": "content"
+    }
+   ]
+  },
+  {
+   "id": "elaborate.reported",
+   "accepts": "elaborate",
+   "family": "elaborate_reported",
+   "requires": [
+    "prop"
+   ],
+   "guards": {
+    "source": [
+     "REPORTED",
+     "CULTURAL"
+    ]
+   },
+   "parts": [
+    {
+     "evidential": ""
+    },
+    {
+     "clause": "content",
+     "form": "that"
+    }
+   ]
+  },
+  {
+   "id": "contrast.plain",
+   "accepts": "contrast",
+   "family": "contrast",
+   "requires": [
+    "prop"
+   ],
+   "parts": [
+    {
+     "clause": "content"
+    }
+   ]
+  },
+  {
+   "id": "narrate.plain",
+   "accepts": "narrate",
+   "family": "narrate",
+   "requires": [
+    "prop"
+   ],
+   "guards": {
+    "certainty": "SURE"
+   },
+   "style": {
+    "verbosity": 0.7
+   },
+   "parts": [
+    {
+     "lex": "narrate.lead",
+     "opt": 0.6
+    },
+    {
+     "clause": "content"
+    }
+   ]
+  },
+  {
+   "id": "narrate.hedged",
+   "accepts": "narrate",
+   "family": "narrate_hedged",
+   "requires": [
+    "prop"
+   ],
+   "guards": {
+    "certainty": [
+     "LIKELY",
+     "SUSPECT",
+     "DOUBT"
+    ]
+   },
+   "parts": [
+    {
+     "hedge": "auto"
+    },
+    {
+     "clause": "content"
+    }
+   ]
+  },
+  {
+   "id": "narrate.reported",
+   "accepts": "narrate",
+   "family": "narrate_reported",
+   "requires": [
+    "prop"
+   ],
+   "guards": {
+    "source": [
+     "REPORTED",
+     "CULTURAL"
+    ]
+   },
+   "parts": [
+    {
+     "evidential": ""
+    },
+    {
+     "clause": "content",
+     "form": "that"
+    }
+   ]
+  },
+  {
+   "id": "recall.remember",
+   "accepts": "recall",
+   "family": "recall",
+   "requires": [
+    "prop",
+    "listener"
+   ],
+   "mood": "question",
+   "style": {
+    "warmth": 0.8
+   },
+   "claims": "LIKELY",
+   "parts": [
+    {
+     "lex": "recall.lead"
+    },
+    {
+     "clause": "content"
+    }
+   ]
+  },
+  {
+   "id": "recall.statement",
+   "accepts": "recall",
+   "family": "recall_statement",
+   "requires": [
+    "prop"
+   ],
+   "parts": [
+    {
+     "text": "I keep thinking about how"
+    },
+    {
+     "clause": "content"
+    }
+   ]
+  },
+  {
+   "id": "awareness.heard",
+   "accepts": "check_awareness",
+   "family": "awareness_heard",
+   "requires": [
+    "prop"
+   ],
+   "guards": {
+    "has_topic": "true"
+   },
+   "mood": "question",
+   "parts": [
+    {
+     "lex": "awareness.heard"
+    }
+   ]
+  },
+  {
+   "id": "awareness.know",
+   "accepts": "check_awareness",
+   "family": "awareness_know",
+   "requires": [
+    "prop",
+    "listener"
+   ],
+   "guards": {
+    "has_topic": "true",
+    "topic_kind": [
+     "PLACE",
+     "STRUCTURE"
+    ]
+   },
+   "mood": "question",
+   "style": {
+    "formality": 0.3
+   },
+   "parts": [
+    {
+     "text": "Have you been anywhere near"
+    },
+    {
+     "np": "topic"
+    },
+    {
+     "text": "lately"
+    }
+   ]
+  },
+  {
+   "id": "ask_yn.plain",
+   "accepts": "ask_yn",
+   "family": "ask_yn",
+   "requires": [
+    "prop"
+   ],
+   "mood": "question",
+   "parts": [
+    {
+     "clause": "content",
+     "form": "ynq"
+    }
+   ]
+  },
+  {
+   "id": "ask_yn.addr",
+   "accepts": "ask_yn",
+   "family": "ask_yn_addr",
+   "requires": [
+    "prop",
+    "listener"
+   ],
+   "mood": "question",
+   "style": {
+    "warmth": 0.6
+   },
+   "parts": [
+    {
+     "addr": ""
+    },
+    {
+     "text": ","
+    },
+    {
+     "clause": "content",
+     "form": "ynq"
+    }
+   ]
+  },
+  {
+   "id": "ask_yn.curious",
+   "accepts": "ask_yn",
+   "family": "ask_yn_curious",
+   "requires": [
+    "prop"
+   ],
+   "mood": "question",
+   "style": {
+    "curiosity": 0.8,
+    "politeness": 0.6
+   },
+   "parts": [
+    {
+     "text": "Tell me,"
+    },
+    {
+     "clause": "content",
+     "form": "ynq"
+    }
+   ]
+  },
+  {
+   "id": "ask_wh.plain",
+   "accepts": "ask_wh",
+   "family": "ask_wh",
+   "requires": [
+    "prop"
+   ],
+   "guards": {
+    "wh": "!=none"
+   },
+   "mood": "question",
+   "parts": [
+    {
+     "clause": "content",
+     "form": "whq",
+     "wh": "$wh"
+    }
+   ]
+  },
+  {
+   "id": "ask_wh.addr",
+   "accepts": "ask_wh",
+   "family": "ask_wh_addr",
+   "requires": [
+    "prop"
+   ],
+   "guards": {
+    "wh": "!=none"
+   },
+   "mood": "question",
+   "style": {
+    "hostility": 0.6
+   },
+   "parts": [
+    {
+     "clause": "content",
+     "form": "whq",
+     "wh": "$wh"
+    },
+    {
+     "text": ","
+    },
+    {
+     "addr": ""
+    }
+   ]
+  },
+  {
+   "id": "request.imperative",
+   "accepts": "request",
+   "family": "request_imp",
+   "requires": [
+    "prop"
+   ],
+   "style": {
+    "directness": 0.8,
+    "politeness": 0.3
+   },
+   "parts": [
+    {
+     "clause": "content",
+     "form": "imp"
+    },
+    {
+     "addr": "",
+     "sep": ",",
+     "opt": 0.3
+    }
+   ]
+  },
+  {
+   "id": "request.please",
+   "accepts": "request",
+   "family": "request_please",
+   "requires": [
+    "prop"
+   ],
+   "style": {
+    "politeness": 0.7
+   },
+   "parts": [
+    {
+     "lex": "please"
+    },
+    {
+     "text": ","
+    },
+    {
+     "clause": "content",
+     "form": "imp"
+    }
+   ]
+  },
+  {
+   "id": "request.could",
+   "accepts": "request",
+   "family": "request_could",
+   "requires": [
+    "prop"
+   ],
+   "mood": "question",
+   "style": {
+    "politeness": 0.8,
+    "directness": 0.3
+   },
+   "parts": [
+    {
+     "clause": "content",
+     "form": "ynq",
+     "modal": "could"
+    }
+   ]
+  },
+  {
+   "id": "request.need_you",
+   "accepts": "request",
+   "family": "request_need",
+   "requires": [
+    "prop"
+   ],
+   "style": {
+    "directness": 0.6,
+    "urgency": 0.6
+   },
+   "parts": [
+    {
+     "text": "I need you"
+    },
+    {
+     "clause": "content",
+     "form": "inf"
+    }
+   ]
+  },
+  {
+   "id": "request.should",
+   "accepts": "request",
+   "family": "request_should",
+   "requires": [
+    "prop"
+   ],
+   "style": {
+    "hedging": 0.5,
+    "warmth": 0.6
+   },
+   "parts": [
+    {
+     "text": "You should"
+    },
+    {
+     "clause": "content",
+     "form": "inf"
+    }
+   ],
+   "weight": 0.0001,
+   "guards": {
+    "false": "true"
+   }
+  },
+  {
+   "id": "request.advice",
+   "accepts": "request",
+   "family": "request_advice",
+   "requires": [
+    "prop"
+   ],
+   "style": {
+    "warmth": 0.6,
+    "politeness": 0.5
+   },
+   "parts": [
+    {
+     "text": "If I were you, I'd"
+    },
+    {
+     "clause": "content",
+     "form": "bare_inf"
+    }
+   ]
+  },
+  {
+   "id": "propose.lets",
+   "accepts": "propose",
+   "family": "propose_lets",
+   "requires": [
+    "prop"
+   ],
+   "style": {
+    "energy": 0.6,
+    "directness": 0.7
+   },
+   "parts": [
+    {
+     "clause": "content",
+     "form": "let"
+    }
+   ]
+  },
+  {
+   "id": "propose.should",
+   "accepts": "propose",
+   "family": "propose_should",
+   "requires": [
+    "prop"
+   ],
+   "parts": [
+    {
+     "clause": "content",
+     "modal": "should"
+    }
+   ]
+  },
+  {
+   "id": "propose.maybe",
+   "accepts": "propose",
+   "family": "propose_maybe",
+   "requires": [
+    "prop"
+   ],
+   "style": {
+    "hedging": 0.7,
+    "politeness": 0.6
+   },
+   "parts": [
+    {
+     "text": "Maybe"
+    },
+    {
+     "clause": "content",
+     "modal": "should"
+    }
+   ]
+  },
+  {
+   "id": "propose.why_not",
+   "accepts": "propose",
+   "family": "propose_whynot",
+   "requires": [
+    "prop"
+   ],
+   "mood": "question",
+   "style": {
+    "humor": 0.5,
+    "formality": 0.2
+   },
+   "parts": [
+    {
+     "text": "Why don't we just"
+    },
+    {
+     "clause": "content",
+     "form": "bare_inf"
+    }
+   ]
+  },
+  {
+   "id": "offer.can",
+   "accepts": "offer",
+   "family": "offer_can",
+   "requires": [
+    "prop"
+   ],
+   "parts": [
+    {
+     "lex": "offer.lead",
+     "opt": 0.5
+    },
+    {
+     "clause": "content",
+     "modal": "can"
+    }
+   ]
+  },
+  {
+   "id": "offer.could",
+   "accepts": "offer",
+   "family": "offer_could",
+   "requires": [
+    "prop"
+   ],
+   "style": {
+    "politeness": 0.7,
+    "hedging": 0.5
+   },
+   "parts": [
+    {
+     "clause": "content",
+     "modal": "could"
+    }
+   ]
+  },
+  {
+   "id": "offer.will",
+   "accepts": "offer",
+   "family": "offer_will",
+   "requires": [
+    "prop"
+   ],
+   "style": {
+    "assertive": 0.7
+   },
+   "parts": [
+    {
+     "lex": "offer.lead",
+     "opt": 0.6
+    },
+    {
+     "clause": "content",
+     "modal": "will"
+    }
+   ]
+  },
+  {
+   "id": "promise.will",
+   "accepts": "promise",
+   "family": "promise_will",
+   "requires": [
+    "prop"
+   ],
+   "parts": [
+    {
+     "clause": "content",
+     "modal": "will"
+    }
+   ]
+  },
+  {
+   "id": "promise.word",
+   "accepts": "promise",
+   "family": "promise_word",
+   "requires": [
+    "prop"
+   ],
+   "style": {
+    "warmth": 0.7,
+    "formality": 0.6
+   },
+   "parts": [
+    {
+     "text": "You have my word:"
+    },
+    {
+     "clause": "content",
+     "modal": "will"
+    }
+   ]
+  },
+  {
+   "id": "accept.plain",
+   "accepts": "accept",
+   "family": "accept",
+   "parts": [
+    {
+     "lex": "accept.yes"
+    }
+   ],
+   "covers": true
+  },
+  {
+   "id": "accept.addr",
+   "accepts": "accept",
+   "family": "accept_addr",
+   "requires": [
+    "listener"
+   ],
+   "style": {
+    "warmth": 0.7
+   },
+   "parts": [
+    {
+     "lex": "accept.yes"
+    },
+    {
+     "text": ","
+    },
+    {
+     "addr": ""
+    }
+   ],
+   "covers": true
+  },
+  {
+   "id": "refuse.plain",
+   "accepts": "refuse",
+   "family": "refuse",
+   "parts": [
+    {
+     "lex": "refuse.no"
+    }
+   ],
+   "covers": true
+  },
+  {
+   "id": "refuse.task",
+   "accepts": "refuse",
+   "family": "refuse_task",
+   "requires": [
+    "prop"
+   ],
+   "parts": [
+    {
+     "lex": "refuse.no"
+    },
+    {
+     "break": ""
+    },
+    {
+     "clause": "content",
+     "modal": "will",
+     "negate": "true"
+    }
+   ]
+  },
+  {
+   "id": "refuse.because",
+   "accepts": "refuse",
+   "family": "refuse_because",
+   "requires": [
+    "rel:cause"
+   ],
+   "parts": [
+    {
+     "lex": "refuse.no"
+    },
+    {
+     "absorb": "cause",
+     "join": "join.cause"
+    }
+   ],
+   "covers": true
+  },
+  {
+   "id": "agree.plain",
+   "accepts": "agree",
+   "family": "agree",
+   "parts": [
+    {
+     "lex": "agree.yes"
+    }
+   ]
+  },
+  {
+   "id": "agree.because",
+   "accepts": "agree",
+   "family": "agree_because",
+   "requires": [
+    "rel:cause"
+   ],
+   "parts": [
+    {
+     "lex": "agree.yes"
+    },
+    {
+     "absorb": "cause"
+    }
+   ]
+  },
+  {
+   "id": "disagree.plain",
+   "accepts": "disagree",
+   "family": "disagree",
+   "parts": [
+    {
+     "lex": "disagree.no"
+    }
+   ]
+  },
+  {
+   "id": "disagree.because",
+   "accepts": "disagree",
+   "family": "disagree_because",
+   "requires": [
+    "rel:cause"
+   ],
+   "parts": [
+    {
+     "lex": "disagree.no"
+    },
+    {
+     "absorb": "cause"
+    }
+   ]
+  },
+  {
+   "id": "opinion.lead",
+   "accepts": "opinion",
+   "family": "opinion_lead",
+   "requires": [
+    "prop"
+   ],
+   "guards": {
+    "certainty": [
+     "SURE",
+     "LIKELY"
+    ]
+   },
+   "parts": [
+    {
+     "lex": "opinion.lead"
+    },
+    {
+     "clause": "content"
+    }
+   ],
+   "claims": "LIKELY"
+  },
+  {
+   "id": "opinion.marker",
+   "accepts": "opinion",
+   "family": "opinion_marker",
+   "requires": [
+    "prop"
+   ],
+   "guards": {
+    "certainty": [
+     "SURE",
+     "LIKELY"
+    ]
+   },
+   "style": {
+    "assertive": 0.7
+   },
+   "parts": [
+    {
+     "marker": "opinion"
+    },
+    {
+     "clause": "content"
+    }
+   ],
+   "claims": "LIKELY"
+  },
+  {
+   "id": "opinion.hedged",
+   "accepts": "opinion",
+   "family": "opinion_hedged",
+   "requires": [
+    "prop"
+   ],
+   "style": {
+    "hedging": 0.7
+   },
+   "parts": [
+    {
+     "hedge": "auto"
+    },
+    {
+     "clause": "content"
+    }
+   ]
+  },
+  {
+   "id": "opinion.because",
+   "accepts": "opinion",
+   "family": "opinion_because",
+   "requires": [
+    "prop",
+    "rel:cause"
+   ],
+   "guards": {
+    "certainty": [
+     "SURE",
+     "LIKELY"
+    ]
+   },
+   "claims": "LIKELY",
+   "parts": [
+    {
+     "lex": "opinion.lead",
+     "opt": 0.5
+    },
+    {
+     "clause": "content"
+    },
+    {
+     "absorb": "cause"
+    }
+   ]
+  },
+  {
+   "id": "opinion.plain",
+   "accepts": "opinion",
+   "family": "opinion_plain",
+   "requires": [
+    "prop"
+   ],
+   "guards": {
+    "certainty": "SURE"
+   },
+   "style": {
+    "directness": 0.8
+   },
+   "parts": [
+    {
+     "clause": "content"
+    }
+   ]
+  },
+  {
+   "id": "demand.imperative",
+   "accepts": "demand",
+   "family": "demand_imp",
+   "requires": [
+    "prop"
+   ],
+   "style": {
+    "directness": 0.9,
+    "hostility": 0.7
+   },
+   "parts": [
+    {
+     "clause": "content",
+     "form": "imp"
+    },
+    {
+     "break": ""
+    },
+    {
+     "lex": "demand.tail",
+     "opt": 0.6
+    }
+   ]
+  },
+  {
+   "id": "demand.addr",
+   "accepts": "demand",
+   "family": "demand_addr",
+   "requires": [
+    "prop",
+    "listener"
+   ],
+   "parts": [
+    {
+     "text": "Alright,"
+    },
+    {
+     "addr": ""
+    },
+    {
+     "text": "\u2014"
+    },
+    {
+     "clause": "content",
+     "form": "imp"
+    }
+   ]
+  },
+  {
+   "id": "demand.going_to",
+   "accepts": "demand",
+   "family": "demand_going",
+   "requires": [
+    "prop"
+   ],
+   "style": {
+    "eloquence": 0.6,
+    "hostility": 0.6
+   },
+   "parts": [
+    {
+     "text": "Here's how this goes: you're going"
+    },
+    {
+     "clause": "content",
+     "form": "inf"
+    }
+   ]
+  },
+  {
+   "id": "demand.toll",
+   "accepts": "demand",
+   "family": "demand_toll",
+   "requires": [
+    "prop"
+   ],
+   "guards": {
+    "arg.theme": "true"
+   },
+   "style": {
+    "humor": 0.6,
+    "eloquence": 0.6
+   },
+   "parts": [
+    {
+     "text": "There's a toll on this road, and it's"
+    },
+    {
+     "np": "content.theme"
+    }
+   ],
+   "covers": true
+  },
+  {
+   "id": "threaten.or_else",
+   "accepts": "threaten",
+   "family": "threat_or",
+   "requires": [
+    "prop"
+   ],
+   "guards": {
+    "rel": [
+     "consequence",
+     "condition"
+    ]
+   },
+   "tags": [
+    "connective"
+   ],
+   "parts": [
+    {
+     "text": "Otherwise"
+    },
+    {
+     "clause": "content",
+     "modal": "will"
+    }
+   ]
+  },
+  {
+   "id": "threaten.unless",
+   "accepts": "threaten",
+   "family": "threat_lead",
+   "requires": [
+    "prop"
+   ],
+   "style": {
+    "hostility": 0.8
+   },
+   "parts": [
+    {
+     "lex": "threat.lead"
+    },
+    {
+     "clause": "content",
+     "modal": "will"
+    }
+   ]
+  },
+  {
+   "id": "threaten.plain",
+   "accepts": "threaten",
+   "family": "threat_plain",
+   "requires": [
+    "prop"
+   ],
+   "style": {
+    "directness": 0.9
+   },
+   "parts": [
+    {
+     "clause": "content",
+     "modal": "will"
+    }
+   ]
+  },
+  {
+   "id": "plead.plain",
+   "accepts": "plead",
+   "family": "plead",
+   "requires": [
+    "prop"
+   ],
+   "parts": [
+    {
+     "lex": "plead.mercy"
+    },
+    {
+     "text": ","
+    },
+    {
+     "clause": "content",
+     "form": "imp"
+    }
+   ]
+  },
+  {
+   "id": "plead.just",
+   "accepts": "plead",
+   "family": "plead_lex",
+   "parts": [
+    {
+     "lex": "plead.mercy"
+    }
+   ],
+   "mood": "exclaim"
+  },
+  {
+   "id": "thank.plain",
+   "accepts": "thank",
+   "family": "thank",
+   "parts": [
+    {
+     "lex": "thank.thanks"
+    }
+   ]
+  },
+  {
+   "id": "thank.addr",
+   "accepts": "thank",
+   "family": "thank_addr",
+   "requires": [
+    "listener"
+   ],
+   "parts": [
+    {
+     "lex": "thank.thanks"
+    },
+    {
+     "text": ","
+    },
+    {
+     "addr": ""
+    }
+   ]
+  },
+  {
+   "id": "apologize.plain",
+   "accepts": "apologize",
+   "family": "apologize",
+   "parts": [
+    {
+     "lex": "apologize.sorry"
+    }
+   ]
+  },
+  {
+   "id": "joke.danger",
+   "accepts": "joke",
+   "family": "joke_danger",
+   "guards": {
+    "pred": [
+     "danger",
+     "dangerous_place",
+     "risk",
+     "has_loot"
+    ]
+   },
+   "style": {
+    "humor": 0.9
+   },
+   "parts": [
+    {
+     "lex": "joke.danger"
+    }
+   ]
+  },
+  {
+   "id": "joke.loot",
+   "accepts": "joke",
+   "family": "joke_loot",
+   "guards": {
+    "pred": [
+     "has_loot",
+     "found"
+    ]
+   },
+   "parts": [
+    {
+     "lex": "joke.loot"
+    }
+   ]
+  },
+  {
+   "id": "joke.generic",
+   "accepts": "joke",
+   "family": "joke_generic",
+   "style": {
+    "humor": 0.8
+   },
+   "parts": [
+    {
+     "lex": "joke.generic"
+    }
+   ]
+  },
+  {
+   "id": "uncertainty.topic",
+   "accepts": "uncertainty",
+   "family": "uncertainty",
+   "requires": [
+    "ref"
+   ],
+   "covers": true,
+   "parts": [
+    {
+     "lex": "unknown.topic"
+    }
+   ]
+  },
+  {
+   "id": "uncertainty.plain",
+   "accepts": "uncertainty",
+   "family": "uncertainty_plain",
+   "parts": [
+    {
+     "text": "I'm not sure"
+    }
+   ]
+  },
+  {
+   "id": "introduce.name",
+   "accepts": "introduce",
+   "family": "intro_name",
+   "requires": [
+    "named_self"
+   ],
+   "covers": true,
+   "parts": [
+    {
+     "lex": "intro.name"
+    }
+   ]
+  },
+  {
+   "id": "introduce.name_tail",
+   "accepts": "introduce",
+   "family": "intro_name_tail",
+   "requires": [
+    "named_self",
+    "listener"
+   ],
+   "covers": true,
+   "style": {
+    "warmth": 0.7
+   },
+   "parts": [
+    {
+     "lex": "intro.name"
+    },
+    {
+     "break": ""
+    },
+    {
+     "lex": "intro.tail"
+    }
+   ]
+  },
+  {
+   "id": "introduce.clause",
+   "accepts": "introduce",
+   "family": "intro_clause",
+   "requires": [
+    "prop"
+   ],
+   "parts": [
+    {
+     "clause": "content"
+    }
+   ]
+  },
+  {
+   "id": "mourn.plain",
+   "accepts": "mourn",
+   "family": "mourn",
+   "requires": [
+    "prop"
+   ],
+   "parts": [
+    {
+     "clause": "content"
+    }
+   ],
+   "style": {
+    "directness": 0.6
+   }
+  },
+  {
+   "id": "mourn.lead",
+   "accepts": "mourn",
+   "family": "mourn_lead",
+   "requires": [
+    "prop"
+   ],
+   "style": {
+    "sadness": 0.8
+   },
+   "parts": [
+    {
+     "lex": "mourn.lead"
+    },
+    {
+     "break": ""
+    },
+    {
+     "clause": "content"
+    }
+   ]
+  },
+  {
+   "id": "mourn.trail",
+   "accepts": "mourn",
+   "family": "mourn_trail",
+   "requires": [
+    "prop"
+   ],
+   "mood": "trail",
+   "style": {
+    "sadness": 0.9,
+    "verbosity": 0.2
+   },
+   "parts": [
+    {
+     "clause": "content"
+    }
+   ]
+  },
+  {
+   "id": "boast.plain",
+   "accepts": "boast",
+   "family": "boast",
+   "requires": [
+    "prop"
+   ],
+   "parts": [
+    {
+     "clause": "content"
+    },
+    {
+     "break": ""
+    },
+    {
+     "lex": "boast.tail",
+     "opt": 0.7
+    }
+   ]
+  },
+  {
+   "id": "boast.know",
+   "accepts": "boast",
+   "family": "boast_know",
+   "requires": [
+    "prop"
+   ],
+   "style": {
+    "assertive": 0.8
+   },
+   "parts": [
+    {
+     "clause": "content"
+    },
+    {
+     "text": ", you know"
+    }
+   ]
+  },
+  {
+   "id": "wonder.what",
+   "accepts": "wonder",
+   "family": "wonder",
+   "requires": [
+    "ref"
+   ],
+   "covers": true,
+   "mood": "exclaim",
+   "parts": [
+    {
+     "lex": "wonder.what"
+    }
+   ]
+  },
+  {
+   "id": "wonder.clause",
+   "accepts": "wonder",
+   "family": "wonder_clause",
+   "requires": [
+    "prop"
+   ],
+   "parts": [
+    {
+     "clause": "content"
+    }
+   ],
+   "mood": "exclaim"
+  },
+  {
+   "id": "dismiss.plain",
+   "accepts": "dismiss",
+   "family": "dismiss",
+   "parts": [
+    {
+     "lex": "dismiss.go"
+    }
+   ]
+  },
+  {
+   "id": "ack.plain",
+   "accepts": "acknowledge",
+   "family": "ack",
+   "parts": [
+    {
+     "lex": "fallback.ack"
+    }
+   ]
+  },
+  {
+   "id": "address.name",
+   "accepts": "address_name",
+   "family": "address",
+   "requires": [
+    "listener"
+   ],
+   "parts": [
+    {
+     "addr": ""
+    }
+   ]
+  },
+  {
+   "id": "greet.wary_cmd",
+   "accepts": "greet",
+   "family": "greet_wary",
+   "weight": 0.5,
+   "guards": {
+    "rel.stranger": "true",
+    "style.warmth": "<0.45",
+    "mood.fear": ">0.25"
+   },
+   "style": {
+    "warmth": 0.2,
+    "fear": 0.6
+   },
+   "parts": [
+    {
+     "lex": "greet.wary_cmd"
+    }
+   ]
+  },
+  {
+   "id": "greet.gruff",
+   "accepts": "greet",
+   "family": "greet_gruff",
+   "weight": 0.6,
+   "guards": {
+    "style.warmth": "<0.4",
+    "style.assertive": ">0.5"
+   },
+   "style": {
+    "warmth": 0.15,
+    "verbosity": 0.2
+   },
+   "mood": "question",
+   "parts": [
+    {
+     "lex": "greet.gruff"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,455 @@
+{
+ "goals": [
+  {
+   "id": "greet",
+   "objective": "acknowledge the listener socially",
+   "triggers": [
+    "approach",
+    "player_approach"
+   ],
+   "priority": 2,
+   "optional": [
+    "news",
+    "mood_fact"
+   ],
+   "fallback": "fallback.greet"
+  },
+  {
+   "id": "introduce_self",
+   "objective": "tell the listener who the speaker is",
+   "required": [
+    "identity"
+   ],
+   "optional": [
+    "occupation",
+    "home",
+    "dream",
+    "companion"
+   ],
+   "triggers": [
+    "asked_identity"
+   ],
+   "priority": 5,
+   "fallback": "fallback.introduce",
+   "tags": [
+    "jokeable"
+   ]
+  },
+  {
+   "id": "warn_danger",
+   "objective": "make the listener aware of a danger and encourage a response",
+   "required": [
+    "danger"
+   ],
+   "optional": [
+    "evidence",
+    "response",
+    "cause"
+   ],
+   "triggers": [
+    "danger_spotted",
+    "danger_known"
+   ],
+   "priority": 9,
+   "disallowedMoves": [],
+   "fallback": "fallback.warn",
+   "tags": [
+    "awareness",
+    "jokeable"
+   ]
+  },
+  {
+   "id": "share_news",
+   "objective": "inform the listener about something notable",
+   "required": [
+    "news"
+   ],
+   "optional": [
+    "evidence",
+    "opinion",
+    "consequence"
+   ],
+   "triggers": [
+    "asked_news",
+    "gossip"
+   ],
+   "priority": 4,
+   "fallback": "fallback.no_news",
+   "tags": [
+    "awareness",
+    "jokeable"
+   ]
+  },
+  {
+   "id": "answer",
+   "objective": "answer a question with known information",
+   "required": [
+    "answer"
+   ],
+   "optional": [
+    "evidence",
+    "elaboration"
+   ],
+   "triggers": [
+    "asked_question"
+   ],
+   "priority": 6,
+   "fallback": "fallback.dont_know"
+  },
+  {
+   "id": "answer_unknown",
+   "objective": "admit not knowing",
+   "required": [
+    "topic"
+   ],
+   "triggers": [
+    "asked_unknown"
+   ],
+   "priority": 6,
+   "fallback": "fallback.dont_know"
+  },
+  {
+   "id": "demand_payment",
+   "objective": "extort the listener",
+   "required": [
+    "demand"
+   ],
+   "optional": [
+    "threat",
+    "reason"
+   ],
+   "triggers": [
+    "extort"
+   ],
+   "priority": 8,
+   "disallowedMoves": [
+    "joke",
+    "check_awareness"
+   ],
+   "fallback": "fallback.demand"
+  },
+  {
+   "id": "offer_trade",
+   "objective": "propose an exchange of goods",
+   "required": [
+    "offer"
+   ],
+   "optional": [
+    "reason",
+    "price"
+   ],
+   "triggers": [
+    "asked_trade"
+   ],
+   "priority": 5,
+   "fallback": "fallback.trade"
+  },
+  {
+   "id": "request_help",
+   "objective": "get the listener to help with something",
+   "required": [
+    "request"
+   ],
+   "optional": [
+    "reason",
+    "reward"
+   ],
+   "triggers": [
+    "need_help"
+   ],
+   "priority": 6,
+   "fallback": "fallback.request"
+  },
+  {
+   "id": "accept_task",
+   "objective": "agree to perform a task",
+   "required": [
+    "task"
+   ],
+   "optional": [
+    "condition",
+    "reason"
+   ],
+   "triggers": [
+    "task_accepted"
+   ],
+   "priority": 7,
+   "disallowedMoves": [
+    "check_awareness"
+   ],
+   "fallback": "fallback.accept"
+  },
+  {
+   "id": "refuse_task",
+   "objective": "decline a task",
+   "required": [
+    "task"
+   ],
+   "optional": [
+    "reason"
+   ],
+   "triggers": [
+    "task_refused"
+   ],
+   "priority": 7,
+   "disallowedMoves": [
+    "check_awareness",
+    "elaborate"
+   ],
+   "fallback": "fallback.refuse"
+  },
+  {
+   "id": "report",
+   "objective": "report status or a result",
+   "required": [
+    "report"
+   ],
+   "optional": [
+    "detail"
+   ],
+   "triggers": [
+    "task_report"
+   ],
+   "priority": 6,
+   "fallback": "fallback.report"
+  },
+  {
+   "id": "debate_risk",
+   "objective": "voice an opinion on whether a risky action is worth it",
+   "required": [
+    "opinion"
+   ],
+   "optional": [
+    "reason",
+    "proposal",
+    "evidence"
+   ],
+   "triggers": [
+    "group_debate"
+   ],
+   "priority": 7,
+   "disallowedMoves": [
+    "greet",
+    "check_awareness"
+   ],
+   "fallback": "fallback.opinion",
+   "tags": [
+    "jokeable"
+   ]
+  },
+  {
+   "id": "respond_proposal",
+   "objective": "agree or disagree with a proposal",
+   "required": [
+    "stance"
+   ],
+   "optional": [
+    "reason"
+   ],
+   "triggers": [
+    "proposal_heard"
+   ],
+   "priority": 7,
+   "disallowedMoves": [
+    "greet",
+    "check_awareness"
+   ],
+   "fallback": "fallback.ack"
+  },
+  {
+   "id": "react_attacked",
+   "objective": "respond to being harmed",
+   "required": [
+    "attack"
+   ],
+   "optional": [
+    "threat",
+    "plea"
+   ],
+   "triggers": [
+    "attacked"
+   ],
+   "priority": 10,
+   "disallowedMoves": [
+    "greet",
+    "joke",
+    "check_awareness",
+    "elaborate"
+   ],
+   "maxChars": 160,
+   "fallback": "fallback.attacked"
+  },
+  {
+   "id": "mourn",
+   "objective": "express grief about a death",
+   "required": [
+    "death"
+   ],
+   "optional": [
+    "memory",
+    "cause"
+   ],
+   "triggers": [
+    "death_known"
+   ],
+   "priority": 6,
+   "disallowedMoves": [
+    "joke"
+   ],
+   "fallback": "fallback.mourn"
+  },
+  {
+   "id": "small_talk",
+   "objective": "make light social conversation",
+   "required": [
+    "topic"
+   ],
+   "optional": [
+    "opinion",
+    "question"
+   ],
+   "triggers": [
+    "idle_chat",
+    "player_approach"
+   ],
+   "priority": 3,
+   "fallback": "fallback.small_talk",
+   "tags": [
+    "jokeable"
+   ]
+  },
+  {
+   "id": "thank",
+   "objective": "express gratitude",
+   "required": [
+    "favor"
+   ],
+   "optional": [
+    "promise"
+   ],
+   "triggers": [
+    "received_gift",
+    "received_help"
+   ],
+   "priority": 6,
+   "fallback": "fallback.thank"
+  },
+  {
+   "id": "farewell",
+   "objective": "end the conversation",
+   "triggers": [
+    "leaving"
+   ],
+   "priority": 3,
+   "fallback": "fallback.farewell"
+  },
+  {
+   "id": "wonder_unknown",
+   "objective": "express curiosity about something unfamiliar",
+   "required": [
+    "unknown"
+   ],
+   "optional": [
+    "question",
+    "observation"
+   ],
+   "triggers": [
+    "saw_unknown"
+   ],
+   "priority": 5,
+   "fallback": "fallback.wonder",
+   "tags": []
+  },
+  {
+   "id": "boast",
+   "objective": "share an accomplishment proudly",
+   "required": [
+    "achievement"
+   ],
+   "optional": [
+    "elaboration"
+   ],
+   "triggers": [
+    "achievement"
+   ],
+   "priority": 4,
+   "fallback": "fallback.boast",
+   "tags": [
+    "jokeable"
+   ]
+  },
+  {
+   "id": "comment_gear",
+   "objective": "compare equipment",
+   "required": [
+    "comparison"
+   ],
+   "optional": [
+    "opinion"
+   ],
+   "triggers": [
+    "new_gear"
+   ],
+   "priority": 3,
+   "fallback": "fallback.ack",
+   "tags": [
+    "jokeable"
+   ]
+  },
+  {
+   "id": "bark",
+   "objective": "brief ambient remark about what the speaker is doing or sees",
+   "required": [
+    "observation"
+   ],
+   "triggers": [
+    "ambient"
+   ],
+   "priority": 1,
+   "fallback": "fallback.hum"
+  },
+  {
+   "id": "dismiss",
+   "objective": "refuse to talk",
+   "triggers": [
+    "unwilling"
+   ],
+   "priority": 4,
+   "fallback": "fallback.dismiss"
+  },
+  {
+   "id": "plead",
+   "objective": "beg for mercy or help",
+   "required": [
+    "plea"
+   ],
+   "optional": [
+    "reason"
+   ],
+   "triggers": [
+    "begging"
+   ],
+   "priority": 9,
+   "disallowedMoves": [
+    "greet",
+    "joke"
+   ],
+   "fallback": "fallback.plead"
+  },
+  {
+   "id": "ask",
+   "objective": "ask the listener something the speaker wants to know",
+   "required": [
+    "question"
+   ],
+   "optional": [
+    "reason"
+   ],
+   "triggers": [
+    "curious"
+   ],
+   "priority": 4,
+   "fallback": "fallback.ask"
+  }
+ ]
+}

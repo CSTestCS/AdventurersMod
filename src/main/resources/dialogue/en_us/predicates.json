@@ -1,0 +1,166 @@
+{
+  "predicates": {
+    "en_us": {
+      "danger": [
+        {"exist": "theme", "comp": [{"prep": "near|around|by", "role": "place"}]},
+        {"subj": "theme", "adj": ["lex:adj.dangerous"], "style": {"directness": 0.7}},
+        {"subj": "theme", "verb": "lurk", "comp": [{"prep": "around|near", "role": "place"}], "style": {"eloquence": 0.7}},
+        {"subj": "theme", "verb": "prowl", "comp": [{"prep": "around", "role": "place", "opt": false}], "style": {"eloquence": 0.8}}
+      ],
+      "dangerous_place": [
+        {"subj": "place", "adj": ["lex:adj.dangerous"]},
+        {"subj": "place", "verb": "be", "obj": "verdict", "types": {"verdict": "ref"}}
+      ],
+      "located_at": [
+        {"subj": "theme", "verb": "be", "comp": [{"prep": "in|at", "role": "place", "opt": false}]},
+        {"exist": "theme", "comp": [{"prep": "in|at", "role": "place", "opt": false}]}
+      ],
+      "direction": [
+        {"subj": "theme", "verb": "be", "comp": [{"prep": "-", "role": "dir", "opt": false}]},
+        {"subj": "theme", "verb": "lie", "comp": [{"prep": "-", "role": "dir", "opt": false}], "style": {"eloquence": 0.7}}
+      ],
+      "has_loot": [
+        {"exist": "loot", "comp": [{"prep": "in|inside", "role": "place", "opt": false}]},
+        {"subj": "place", "verb": "be full of", "obj": "loot"},
+        {"subj": "place", "verb": "hide", "obj": "loot", "style": {"eloquence": 0.7}}
+      ],
+      "attacked": [
+        {"subj": "agent", "verb": "lex:verb.attack", "obj": "patient", "comp": [{"prep": "near|by|at", "role": "place"}]}
+      ],
+      "killed": [
+        {"subj": "agent", "verb": "kill", "obj": "patient", "comp": [{"prep": "near|at", "role": "place"}]}
+      ],
+      "died": [
+        {"subj": "patient", "verb": "die", "comp": [{"prep": "near|at|in", "role": "place"}]},
+        {"subj": "patient", "verb": "be gone"},
+        {"subj": "cause", "verb": "kill", "obj": "patient", "comp": [{"prep": "near|at", "role": "place"}], "style": {"directness": 0.7}}
+      ],
+      "is_named": [
+        {"subj": "theme", "verb": "go by", "obj": "name"},
+        {"subj": "theme", "verb": "be called", "obj": "name"}
+      ],
+      "occupation": [
+        {"subj": "theme", "verb": "be", "obj": "role"},
+        {"subj": "theme", "verb": "work", "comp": [{"prep": "as", "role": "role", "opt": false}], "style": {"formality": 0.6}}
+      ],
+      "live_at": [
+        {"subj": "theme", "verb": "live", "comp": [{"prep": "in|at|near", "role": "place", "opt": false}]},
+        {"subj": "theme", "verb": "stay", "comp": [{"prep": "in|at|near", "role": "place", "opt": false}], "style": {"formality": 0.3}}
+      ],
+      "like": [
+        {"subj": "experiencer", "verb": "like", "obj": "theme"},
+        {"subj": "experiencer", "verb": "be fond of", "obj": "theme", "style": {"formality": 0.6, "eloquence": 0.6}},
+        {"subj": "experiencer", "verb": "love", "obj": "theme", "style": {"energy": 0.7}}
+      ],
+      "dislike": [
+        {"subj": "experiencer", "verb": "hate", "obj": "theme", "style": {"directness": 0.7}},
+        {"subj": "experiencer", "verb": "can't stand", "obj": "theme", "style": {"formality": 0.2}},
+        {"subj": "experiencer", "verb": "dislike", "obj": "theme", "style": {"formality": 0.7}}
+      ],
+      "want": [
+        {"subj": "experiencer", "verb": "want", "obj": "theme", "types": {"theme": "ref"}},
+        {"subj": "experiencer", "verb": "want", "xcomp": "theme", "types": {"theme": "prop"}},
+        {"subj": "experiencer", "verb": "look for", "obj": "theme", "types": {"theme": "ref"}, "style": {"formality": 0.4}}
+      ],
+      "need": [
+        {"subj": "experiencer", "verb": "need", "obj": "theme", "types": {"theme": "ref"}},
+        {"subj": "experiencer", "verb": "need", "xcomp": "theme", "types": {"theme": "prop"}},
+        {"subj": "experiencer", "verb": "be short on", "obj": "theme", "types": {"theme": "ref"}, "style": {"formality": 0.3}}
+      ],
+      "dream": [
+        {"subj": "experiencer", "verb": "dream", "comp": [{"prep": "of|about", "role": "theme", "opt": false}], "types": {"theme": "prop"}},
+        {"subj": "experiencer", "verb": "want", "xcomp": "theme", "types": {"theme": "prop"}, "style": {"directness": 0.7}}
+      ],
+      "friend_of": [
+        {"subj": "theme", "verb": "be friends with", "obj": "other"},
+        {"subj": "theme", "verb": "get along", "comp": [{"prep": "with", "role": "other", "opt": false}], "style": {"formality": 0.3}}
+      ],
+      "rival_of": [
+        {"subj": "theme", "verb": "be rivals with", "obj": "other"},
+        {"subj": "theme", "verb": "compete", "comp": [{"prep": "with", "role": "other", "opt": false}]}
+      ],
+      "enemy_of": [
+        {"subj": "theme", "verb": "hate", "obj": "other"},
+        {"subj": "theme", "verb": "be enemies with", "obj": "other"}
+      ],
+      "give": [
+        {"subj": "agent", "verb": "give", "iobj": "recipient", "obj": "theme"},
+        {"subj": "agent", "verb": "hand over", "obj": "theme", "style": {"hostility": 0.6}}
+      ],
+      "pay": [
+        {"subj": "agent", "verb": "pay", "iobj": "recipient", "obj": "theme"},
+        {"subj": "agent", "verb": "pay", "obj": "theme"}
+      ],
+      "go": [
+        {"subj": "agent", "verb": "go", "comp": [{"prep": "to|into", "role": "destination", "opt": false}]},
+        {"subj": "agent", "verb": "head", "comp": [{"prep": "to|into", "role": "destination", "opt": false}], "style": {"formality": 0.3}}
+      ],
+      "enter": [
+        {"subj": "agent", "verb": "go into", "obj": "place"},
+        {"subj": "agent", "verb": "enter", "obj": "place", "style": {"formality": 0.7}},
+        {"subj": "agent", "verb": "head into", "obj": "place", "style": {"formality": 0.2}}
+      ],
+      "leave": [
+        {"subj": "agent", "verb": "leave", "obj": "place"},
+        {"subj": "agent", "verb": "get away from", "obj": "place", "style": {"urgency": 0.8}},
+        {"subj": "agent", "verb": "leave", "style": {"verbosity": 0.1}}
+      ],
+      "avoid": [
+        {"subj": "agent", "verb": "stay away from", "obj": "theme"},
+        {"subj": "agent", "verb": "avoid", "obj": "theme", "style": {"formality": 0.7}},
+        {"subj": "agent", "verb": "keep clear of", "obj": "theme", "style": {"eloquence": 0.6}}
+      ],
+      "follow": [{"subj": "agent", "verb": "follow", "obj": "theme"}, {"subj": "agent", "verb": "come", "comp": [{"prep": "with", "role": "theme", "opt": false}]}],
+      "stay": [{"subj": "agent", "verb": "stay", "comp": [{"prep": "at|near|in", "role": "place"}]}, {"subj": "agent", "verb": "wait", "comp": [{"prep": "at|here by", "role": "place"}]}],
+      "gather": [{"subj": "agent", "verb": "lex:verb.gather", "obj": "theme"}],
+      "mine": [{"subj": "agent", "verb": "mine", "obj": "theme", "comp": [{"prep": "in|at", "role": "place"}]}, {"subj": "agent", "verb": "dig up", "obj": "theme", "style": {"formality": 0.3}}],
+      "build": [{"subj": "agent", "verb": "build", "obj": "theme", "comp": [{"prep": "at|near|by", "role": "place"}]}],
+      "hunt": [{"subj": "agent", "verb": "hunt", "obj": "theme"}, {"subj": "agent", "verb": "hunt", "comp": [{"prep": "for", "role": "theme", "opt": false}]}],
+      "protect": [{"subj": "agent", "verb": "protect", "obj": "theme"}, {"subj": "agent", "verb": "guard", "obj": "theme"}, {"subj": "agent", "verb": "watch over", "obj": "theme", "style": {"warmth": 0.7}}],
+      "fight": [{"subj": "agent", "verb": "fight", "obj": "patient"}, {"subj": "agent", "verb": "fight", "comp": [{"prep": "off", "role": "patient", "opt": false}], "style": {"energy": 0.7}}],
+      "feel": [{"subj": "experiencer", "verb": "be", "adj": ["role:state"]}, {"subj": "experiencer", "verb": "feel", "adj": ["role:state"], "style": {"openness": 0.7}}],
+      "quality": [{"subj": "theme", "verb": "be", "adj": ["role:state"]}, {"subj": "theme", "verb": "look", "adj": ["role:state"], "style": {"hedging": 0.6}}],
+      "better_than": [{"subj": "theme", "verb": "be better than", "obj": "other"}, {"subj": "theme", "verb": "beat", "obj": "other", "style": {"formality": 0.2}}],
+      "worse_than": [{"subj": "theme", "verb": "be worse than", "obj": "other"}],
+      "never_seen": [{"subj": "experiencer", "verb": "see", "obj": "theme"}],
+      "saw": [
+        {"subj": "experiencer", "verb": "see", "obj": "theme", "comp": [{"prep": "near|by|around|at", "role": "place"}]},
+        {"subj": "experiencer", "verb": "spot", "obj": "theme", "comp": [{"prep": "near|by|around", "role": "place"}], "style": {"formality": 0.4}}
+      ],
+      "found": [{"subj": "agent", "verb": "find", "obj": "theme", "comp": [{"prep": "in|at|near", "role": "place"}]}],
+      "explored": [{"subj": "agent", "verb": "explore", "obj": "place"}, {"subj": "agent", "verb": "go through", "obj": "place", "style": {"formality": 0.3}}],
+      "fought_off": [{"subj": "agent", "verb": "fight off", "obj": "patient"}],
+      "threat_to": [{"subj": "theme", "verb": "be a threat to", "obj": "target"}, {"subj": "theme", "verb": "endanger", "obj": "target", "style": {"formality": 0.8}}],
+      "risk": [
+        {"subj": "place", "verb": "be", "adj": ["role:state"]},
+        {"subj": "place", "verb": "look", "adj": ["role:state"], "style": {"hedging": 0.6}}
+      ],
+      "worth": [{"subj": "action", "verb": "be worth", "obj": "theme", "types": {"action": "ref"}}, {"subj": "theme", "verb": "be worth the risk"}],
+      "cost": [{"subj": "theme", "verb": "cost", "obj": "price"}, {"subj": "theme", "verb": "go", "comp": [{"prep": "for", "role": "price", "opt": false}], "style": {"formality": 0.3}}],
+      "trade": [{"subj": "agent", "verb": "give", "iobj": "recipient", "obj": "theme", "comp": [{"prep": "for", "role": "price", "opt": false}]},
+                {"subj": "agent", "verb": "trade", "iobj": "recipient", "obj": "theme", "comp": [{"prep": "for", "role": "price", "opt": false}]}],
+      "have": [{"subj": "possessor", "verb": "have", "obj": "theme"}, {"subj": "possessor", "verb": "carry", "obj": "theme", "style": {"formality": 0.5}}],
+      "lack": [{"subj": "possessor", "verb": "be out of", "obj": "theme"}, {"subj": "possessor", "verb": "run out of", "obj": "theme", "aspect": "perfect"}],
+      "owe": [{"subj": "agent", "verb": "owe", "iobj": "recipient", "obj": "theme"}],
+      "help": [{"subj": "agent", "verb": "help", "obj": "beneficiary", "comp": [{"prep": "with", "role": "task"}]}, {"subj": "agent", "verb": "give", "iobj": "beneficiary", "obj": "aid"}],
+      "finish": [{"subj": "agent", "verb": "finish", "obj": "task", "types": {"task": "prop:ger"}}, {"subj": "agent", "verb": "be done with", "obj": "task", "types": {"task": "prop:ger"}, "style": {"formality": 0.3}}],
+      "working_on": [{"subj": "agent", "verb": "work on", "obj": "task", "types": {"task": "prop:ger"}}],
+      "do_task": [{"subj": "agent", "verb": "take care of", "obj": "task", "types": {"task": "ref"}}],
+      "hurt": [{"subj": "agent", "verb": "hurt", "obj": "patient"}, {"subj": "agent", "verb": "lex:verb.hurt", "obj": "patient", "style": {"hostility": 0.8}}],
+      "regret": [{"subj": "experiencer", "verb": "regret", "obj": "theme", "types": {"theme": "prop:ger"}}],
+      "time_phase": [{"subj": "@it", "verb": "get", "adj": ["role:state"]}],
+      "weather": [{"subj": "@it", "verb": "lex:weather.$state"}],
+      "busy": [{"subj": "agent", "verb": "be busy", "comp": [{"prep": "with", "role": "task"}]}],
+      "know": [{"subj": "experiencer", "verb": "know", "obj": "theme", "types": {"theme": "prop:that"}}, {"subj": "experiencer", "verb": "know about", "obj": "theme", "types": {"theme": "ref"}}],
+      "hear_about": [{"subj": "experiencer", "verb": "hear about", "obj": "theme"}],
+      "unknown_to": [{"subj": "experiencer", "verb": "know", "obj": "theme"}],
+      "is_kind": [{"subj": "theme", "verb": "be", "obj": "kind"}],
+      "strong": [{"subj": "theme", "verb": "be", "adj": ["lex:adj.strong"]}],
+      "trust": [{"subj": "experiencer", "verb": "trust", "obj": "theme"}],
+      "remember": [{"subj": "experiencer", "verb": "remember", "obj": "theme", "types": {"theme": "prop:ger"}}],
+      "together": [{"subj": "agent", "verb": "lex:verb.$value", "comp": [{"prep": "with", "role": "companion", "opt": false}, {"prep": "near|at|in", "role": "place"}]}],
+      "doing": [{"subj": "agent", "verb": "lex:activity.$value", "aspect": "progressive"}],
+      "count_of": [{"exist": "theme", "comp": [{"prep": "in|at|near", "role": "place"}]}]
+    }
+  }
+}

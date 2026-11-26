@@ -1,0 +1,2957 @@
+{
+ "lexicon": {
+  "en_us": {
+   "adj.dangerous": [
+    {
+     "t": "dangerous",
+     "style": {
+      "formality": 0.5
+     }
+    },
+    {
+     "t": "deadly",
+     "style": {
+      "energy": 0.7,
+      "eloquence": 0.6
+     }
+    },
+    {
+     "t": "nasty",
+     "style": {
+      "formality": 0.2,
+      "crudeness": 0.4
+     }
+    },
+    {
+     "t": "perilous",
+     "style": {
+      "formality": 0.9,
+      "eloquence": 0.9
+     }
+    },
+    {
+     "t": "trouble",
+     "style": {
+      "formality": 0.1
+     },
+     "guards": {
+      "style.formality": "<0.35"
+     }
+    }
+   ],
+   "adj.strong": [
+    {
+     "t": "strong"
+    },
+    {
+     "t": "tough",
+     "style": {
+      "formality": 0.2
+     }
+    },
+    {
+     "t": "formidable",
+     "style": {
+      "eloquence": 0.9
+     }
+    }
+   ],
+   "adj.old": [
+    {
+     "t": "old"
+    },
+    {
+     "t": "ancient",
+     "style": {
+      "eloquence": 0.8
+     }
+    }
+   ],
+   "adj.abandoned": [
+    {
+     "t": "abandoned"
+    },
+    {
+     "t": "deserted",
+     "style": {
+      "eloquence": 0.7
+     }
+    }
+   ],
+   "adj.big": [
+    {
+     "t": "big"
+    },
+    {
+     "t": "huge",
+     "style": {
+      "energy": 0.7
+     }
+    },
+    {
+     "t": "large",
+     "style": {
+      "formality": 0.7
+     }
+    }
+   ],
+   "adj.strange": [
+    {
+     "t": "strange"
+    },
+    {
+     "t": "weird",
+     "style": {
+      "formality": 0.2
+     }
+    },
+    {
+     "t": "peculiar",
+     "style": {
+      "eloquence": 0.8
+     }
+    }
+   ],
+   "adj.good": [
+    {
+     "t": "good"
+    },
+    {
+     "t": "fine",
+     "style": {
+      "formality": 0.7
+     }
+    },
+    {
+     "t": "great",
+     "style": {
+      "energy": 0.7
+     }
+    }
+   ],
+   "adj.unknown": [
+    {
+     "t": "strange"
+    },
+    {
+     "t": "unfamiliar",
+     "style": {
+      "formality": 0.6
+     }
+    },
+    {
+     "t": "odd-looking",
+     "style": {
+      "formality": 0.3
+     }
+    }
+   ],
+   "verb.attack": [
+    {
+     "t": "attack"
+    },
+    {
+     "t": "go after",
+     "style": {
+      "formality": 0.2
+     }
+    },
+    {
+     "t": "ambush",
+     "style": {
+      "eloquence": 0.6
+     }
+    }
+   ],
+   "verb.gather": [
+    {
+     "t": "gather"
+    },
+    {
+     "t": "collect",
+     "style": {
+      "formality": 0.6
+     }
+    },
+    {
+     "t": "get",
+     "style": {
+      "formality": 0.1
+     }
+    }
+   ],
+   "verb.hurt": [
+    {
+     "t": "hurt"
+    },
+    {
+     "t": "gut",
+     "style": {
+      "crudeness": 0.8
+     },
+     "tags": [
+      "crude"
+     ],
+     "guards": {
+      "style.crudeness": ">0.4"
+     }
+    },
+    {
+     "t": "make an example of",
+     "style": {
+      "eloquence": 0.7
+     }
+    }
+   ],
+   "verb.travel": [
+    {
+     "t": "travel"
+    }
+   ],
+   "verb.work": [
+    {
+     "t": "work"
+    }
+   ],
+   "verb.hunt": [
+    {
+     "t": "hunt"
+    }
+   ],
+   "verb.explore": [
+    {
+     "t": "explore"
+    }
+   ],
+   "activity.hunting": [
+    {
+     "t": "hunt"
+    }
+   ],
+   "activity.building": [
+    {
+     "t": "build"
+    }
+   ],
+   "activity.mining": [
+    {
+     "t": "mine"
+    }
+   ],
+   "activity.farming": [
+    {
+     "t": "farm"
+    }
+   ],
+   "activity.exploring": [
+    {
+     "t": "explore"
+    }
+   ],
+   "activity.resting": [
+    {
+     "t": "rest"
+    }
+   ],
+   "activity.gathering": [
+    {
+     "t": "gather supplies"
+    }
+   ],
+   "activity.trading": [
+    {
+     "t": "trade"
+    }
+   ],
+   "activity.guarding": [
+    {
+     "t": "keep watch"
+    }
+   ],
+   "activity.fishing": [
+    {
+     "t": "fish"
+    }
+   ],
+   "activity.wandering": [
+    {
+     "t": "wander"
+    }
+   ],
+   "activity.crafting": [
+    {
+     "t": "craft"
+    }
+   ],
+   "activity.fleeing": [
+    {
+     "t": "run"
+    }
+   ],
+   "activity.fighting": [
+    {
+     "t": "fight"
+    }
+   ],
+   "activity.eating": [
+    {
+     "t": "eat"
+    }
+   ],
+   "activity.sleeping": [
+    {
+     "t": "sleep"
+    }
+   ],
+   "activity.socializing": [
+    {
+     "t": "chat"
+    }
+   ],
+   "activity.looting": [
+    {
+     "t": "loot"
+    }
+   ],
+   "activity.searching": [
+    {
+     "t": "search"
+    }
+   ],
+   "activity.idle": [
+    {
+     "t": "take a break"
+    }
+   ],
+   "weather.rain": [
+    {
+     "t": "rain"
+    },
+    {
+     "t": "pour",
+     "style": {
+      "energy": 0.6
+     }
+    }
+   ],
+   "weather.thunder": [
+    {
+     "t": "storm"
+    }
+   ],
+   "weather.snow": [
+    {
+     "t": "snow"
+    }
+   ],
+   "weather.clear": [
+    {
+     "t": "clear up"
+    }
+   ],
+   "state.hungry": [
+    {
+     "t": "hungry"
+    },
+    {
+     "t": "starving",
+     "style": {
+      "energy": 0.7,
+      "formality": 0.2
+     }
+    },
+    {
+     "t": "famished",
+     "style": {
+      "eloquence": 0.8
+     }
+    }
+   ],
+   "state.tired": [
+    {
+     "t": "tired"
+    },
+    {
+     "t": "exhausted",
+     "style": {
+      "energy": 0.6
+     }
+    },
+    {
+     "t": "worn out",
+     "style": {
+      "formality": 0.3
+     }
+    }
+   ],
+   "state.scared": [
+    {
+     "t": "scared"
+    },
+    {
+     "t": "terrified",
+     "style": {
+      "fear": 0.9
+     }
+    },
+    {
+     "t": "nervous",
+     "style": {
+      "fear": 0.4
+     }
+    },
+    {
+     "t": "uneasy",
+     "style": {
+      "eloquence": 0.7
+     }
+    }
+   ],
+   "state.happy": [
+    {
+     "t": "happy"
+    },
+    {
+     "t": "in a good mood",
+     "style": {
+      "formality": 0.4
+     }
+    },
+    {
+     "t": "glad",
+     "style": {
+      "formality": 0.6
+     }
+    }
+   ],
+   "state.sad": [
+    {
+     "t": "sad"
+    },
+    {
+     "t": "down",
+     "style": {
+      "formality": 0.2
+     }
+    },
+    {
+     "t": "heartbroken",
+     "style": {
+      "sadness": 0.9
+     }
+    }
+   ],
+   "state.angry": [
+    {
+     "t": "angry"
+    },
+    {
+     "t": "furious",
+     "style": {
+      "anger": 0.9
+     }
+    },
+    {
+     "t": "fed up",
+     "style": {
+      "formality": 0.2
+     }
+    }
+   ],
+   "state.hurt": [
+    {
+     "t": "hurt"
+    },
+    {
+     "t": "wounded",
+     "style": {
+      "formality": 0.6
+     }
+    },
+    {
+     "t": "banged up",
+     "style": {
+      "formality": 0.2
+     }
+    }
+   ],
+   "state.bored": [
+    {
+     "t": "bored"
+    },
+    {
+     "t": "restless"
+    }
+   ],
+   "state.curious": [
+    {
+     "t": "curious"
+    },
+    {
+     "t": "intrigued",
+     "style": {
+      "eloquence": 0.8
+     }
+    }
+   ],
+   "state.safe": [
+    {
+     "t": "safe"
+    },
+    {
+     "t": "safe enough",
+     "style": {
+      "hedging": 0.6
+     }
+    },
+    {
+     "t": "quiet",
+     "style": {
+      "formality": 0.3
+     }
+    }
+   ],
+   "state.risky": [
+    {
+     "t": "risky"
+    },
+    {
+     "t": "dicey",
+     "style": {
+      "formality": 0.2
+     }
+    },
+    {
+     "t": "a gamble",
+     "style": {
+      "formality": 0.3
+     }
+    }
+   ],
+   "state.too_dangerous": [
+    {
+     "t": "too dangerous"
+    },
+    {
+     "t": "a death trap",
+     "style": {
+      "energy": 0.7
+     }
+    },
+    {
+     "t": "too risky for us",
+     "style": {
+      "warmth": 0.6
+     }
+    }
+   ],
+   "state.worth_it": [
+    {
+     "t": "worth the risk"
+    },
+    {
+     "t": "worth a look",
+     "style": {
+      "formality": 0.3
+     }
+    }
+   ],
+   "state.dark": [
+    {
+     "t": "dark"
+    },
+    {
+     "t": "late",
+     "style": {
+      "formality": 0.4
+     }
+    }
+   ],
+   "state.light": [
+    {
+     "t": "light"
+    },
+    {
+     "t": "bright"
+    }
+   ],
+   "state.great": [
+    {
+     "t": "great"
+    },
+    {
+     "t": "excellent",
+     "style": {
+      "formality": 0.7
+     }
+    },
+    {
+     "t": "fantastic",
+     "style": {
+      "energy": 0.8
+     }
+    }
+   ],
+   "state.poor": [
+    {
+     "t": "poor"
+    },
+    {
+     "t": "shoddy",
+     "style": {
+      "eloquence": 0.6
+     }
+    },
+    {
+     "t": "junk",
+     "style": {
+      "crudeness": 0.4
+     }
+    }
+   ],
+   "state.busy": [
+    {
+     "t": "busy"
+    },
+    {
+     "t": "swamped",
+     "style": {
+      "formality": 0.2
+     }
+    }
+   ],
+   "relword.friend": [
+    {
+     "t": "friend"
+    },
+    {
+     "t": "pal",
+     "style": {
+      "formality": 0.1
+     }
+    },
+    {
+     "t": "good friend",
+     "style": {
+      "warmth": 0.8
+     }
+    }
+   ],
+   "relword.rival": [
+    {
+     "t": "rival"
+    }
+   ],
+   "relword.enemy": [
+    {
+     "t": "old enemy"
+    }
+   ],
+   "relword.family": [
+    {
+     "t": "family"
+    }
+   ],
+   "relword.sibling": [
+    {
+     "t": "sibling"
+    }
+   ],
+   "relword.partner": [
+    {
+     "t": "partner"
+    }
+   ],
+   "relword.mentor": [
+    {
+     "t": "mentor"
+    }
+   ],
+   "relword.companion": [
+    {
+     "t": "companion"
+    },
+    {
+     "t": "travel companion"
+    }
+   ],
+   "relword.leader": [
+    {
+     "t": "boss"
+    },
+    {
+     "t": "leader",
+     "style": {
+      "formality": 0.6
+     }
+    }
+   ],
+   "relword.crewmate": [
+    {
+     "t": "crewmate"
+    },
+    {
+     "t": "partner"
+    }
+   ],
+   "relword.neighbor": [
+    {
+     "t": "neighbor"
+    }
+   ],
+   "np.named": [
+    {
+     "t": "named"
+    },
+    {
+     "t": "called",
+     "style": {
+      "formality": 0.4
+     }
+    },
+    {
+     "t": "by the name of",
+     "style": {
+      "formality": 0.9,
+      "eloquence": 0.8
+     }
+    }
+   ],
+   "quant.many": [
+    {
+     "t": "a lot of"
+    },
+    {
+     "t": "dozens of",
+     "style": {
+      "energy": 0.6
+     }
+    },
+    {
+     "t": "plenty of",
+     "style": {
+      "warmth": 0.6
+     }
+    },
+    {
+     "t": "a horde of",
+     "style": {
+      "eloquence": 0.7,
+      "fear": 0.6
+     }
+    }
+   ],
+   "time.yesterday": [
+    {
+     "t": "yesterday"
+    }
+   ],
+   "time.last_night": [
+    {
+     "t": "last night"
+    }
+   ],
+   "time.this_morning": [
+    {
+     "t": "this morning"
+    }
+   ],
+   "time.recently": [
+    {
+     "t": "recently"
+    },
+    {
+     "t": "not long ago"
+    },
+    {
+     "t": "the other day",
+     "style": {
+      "formality": 0.3
+     }
+    }
+   ],
+   "time.earlier": [
+    {
+     "t": "earlier"
+    },
+    {
+     "t": "earlier today"
+    }
+   ],
+   "time.long_ago": [
+    {
+     "t": "a long time ago"
+    },
+    {
+     "t": "years back",
+     "style": {
+      "formality": 0.2
+     }
+    }
+   ],
+   "time.just_now": [
+    {
+     "t": "just now"
+    },
+    {
+     "t": "a moment ago"
+    }
+   ],
+   "dir.north": [
+    {
+     "t": "to the north"
+    },
+    {
+     "t": "up north",
+     "style": {
+      "formality": 0.2
+     }
+    }
+   ],
+   "dir.south": [
+    {
+     "t": "to the south"
+    },
+    {
+     "t": "down south",
+     "style": {
+      "formality": 0.2
+     }
+    }
+   ],
+   "dir.east": [
+    {
+     "t": "to the east"
+    },
+    {
+     "t": "east of here"
+    }
+   ],
+   "dir.west": [
+    {
+     "t": "to the west"
+    },
+    {
+     "t": "west of here"
+    }
+   ],
+   "dir.here": [
+    {
+     "t": "right here"
+    }
+   ],
+   "dir.nearby": [
+    {
+     "t": "nearby"
+    },
+    {
+     "t": "not far from here"
+    },
+    {
+     "t": "close by"
+    }
+   ],
+   "hedge.sure": [
+    {
+     "t": "I'm sure",
+     "claims": "SURE"
+    },
+    {
+     "t": "no doubt",
+     "claims": "SURE"
+    }
+   ],
+   "hedge.likely": [
+    {
+     "t": "I'm pretty sure",
+     "claims": "LIKELY"
+    },
+    {
+     "t": "I think",
+     "claims": "LIKELY"
+    },
+    {
+     "t": "I believe",
+     "claims": "LIKELY",
+     "style": {
+      "formality": 0.7
+     }
+    }
+   ],
+   "hedge.suspect": [
+    {
+     "t": "I suspect",
+     "claims": "SUSPECT",
+     "style": {
+      "eloquence": 0.6
+     }
+    },
+    {
+     "t": "maybe",
+     "claims": "SUSPECT"
+    },
+    {
+     "t": "it could be that",
+     "claims": "SUSPECT",
+     "style": {
+      "formality": 0.6
+     }
+    },
+    {
+     "t": "I'm not certain, but",
+     "claims": "SUSPECT",
+     "style": {
+      "politeness": 0.6
+     }
+    },
+    {
+     "t": "I've got a feeling",
+     "claims": "SUSPECT",
+     "style": {
+      "formality": 0.2
+     }
+    }
+   ],
+   "hedge.doubt": [
+    {
+     "t": "I could be wrong, but maybe",
+     "claims": "DOUBT"
+    },
+    {
+     "t": "I really don't know, but",
+     "claims": "DOUBT"
+    },
+    {
+     "t": "it's just a guess, but",
+     "claims": "DOUBT"
+    }
+   ],
+   "hedge.tail.likely": [
+    {
+     "t": "I think",
+     "claims": "LIKELY"
+    },
+    {
+     "t": "I'm fairly sure",
+     "claims": "LIKELY"
+    },
+    {
+     "t": "if I'm not mistaken",
+     "claims": "LIKELY",
+     "style": {
+      "formality": 0.8
+     }
+    }
+   ],
+   "hedge.tail.suspect": [
+    {
+     "t": "maybe",
+     "claims": "SUSPECT"
+    },
+    {
+     "t": "or so I suspect",
+     "claims": "SUSPECT"
+    }
+   ],
+   "hedge.tail.doubt": [
+    {
+     "t": "but don't quote me on that",
+     "claims": "DOUBT"
+    }
+   ],
+   "hedge.tail.sure": [
+    {
+     "t": "trust me",
+     "claims": "SURE",
+     "style": {
+      "assertive": 0.8
+     }
+    },
+    {
+     "t": "I'm certain of it",
+     "claims": "SURE",
+     "style": {
+      "formality": 0.7
+     }
+    },
+    {
+     "t": "no question",
+     "claims": "SURE",
+     "style": {
+      "directness": 0.8
+     }
+    }
+   ],
+   "hedge.inline.likely": [
+    {
+     "t": "probably",
+     "claims": "LIKELY"
+    },
+    {
+     "t": "I think",
+     "claims": "LIKELY"
+    }
+   ],
+   "hedge.inline.suspect": [
+    {
+     "t": "maybe",
+     "claims": "SUSPECT"
+    },
+    {
+     "t": "possibly",
+     "claims": "SUSPECT"
+    }
+   ],
+   "hedge.inline.doubt": [
+    {
+     "t": "just maybe",
+     "claims": "DOUBT"
+    }
+   ],
+   "evid.firsthand": [
+    {
+     "t": "I saw it myself:",
+     "claims": "SURE"
+    },
+    {
+     "t": "I've seen it with my own eyes —",
+     "claims": "SURE",
+     "style": {
+      "energy": 0.6
+     }
+    }
+   ],
+   "evid.reported": [
+    {
+     "t": "I heard",
+     "claims": "LIKELY"
+    },
+    {
+     "t": "word is",
+     "claims": "LIKELY",
+     "style": {
+      "formality": 0.2
+     }
+    },
+    {
+     "t": "rumor has it",
+     "claims": "SUSPECT",
+     "style": {
+      "eloquence": 0.6
+     }
+    },
+    {
+     "t": "someone told me",
+     "claims": "LIKELY"
+    },
+    {
+     "t": "{value:src} told me",
+     "claims": "LIKELY",
+     "guards": {
+      "has_src": "true"
+     },
+     "w": 2.0
+    },
+    {
+     "t": "according to {value:src},",
+     "claims": "LIKELY",
+     "guards": {
+      "has_src": "true"
+     },
+     "style": {
+      "formality": 0.8
+     }
+    }
+   ],
+   "evid.inferred": [
+    {
+     "t": "it looks like",
+     "claims": "LIKELY"
+    },
+    {
+     "t": "from what I can tell,",
+     "claims": "LIKELY",
+     "style": {
+      "formality": 0.6
+     }
+    },
+    {
+     "t": "seems like",
+     "claims": "SUSPECT",
+     "style": {
+      "formality": 0.2
+     }
+    }
+   ],
+   "evid.assumed": [
+    {
+     "t": "I'd guess",
+     "claims": "SUSPECT"
+    },
+    {
+     "t": "I imagine",
+     "claims": "SUSPECT",
+     "style": {
+      "eloquence": 0.6
+     }
+    }
+   ],
+   "evid.cultural": [
+    {
+     "t": "everyone knows",
+     "claims": "LIKELY"
+    },
+    {
+     "t": "folks say",
+     "claims": "LIKELY",
+     "style": {
+      "formality": 0.2
+     }
+    },
+    {
+     "t": "it's common knowledge that",
+     "claims": "LIKELY",
+     "style": {
+      "formality": 0.8
+     }
+    }
+   ],
+   "marker.listen": [
+    {
+     "t": "Listen,"
+    },
+    {
+     "t": "Look,",
+     "style": {
+      "directness": 0.8
+     }
+    },
+    {
+     "t": "Hey,",
+     "style": {
+      "formality": 0.1
+     }
+    },
+    {
+     "t": "Pay attention,",
+     "style": {
+      "assertive": 0.8
+     }
+    }
+   ],
+   "marker.well": [
+    {
+     "t": "Well,"
+    },
+    {
+     "t": "Hmm,",
+     "style": {
+      "hedging": 0.7
+     }
+    },
+    {
+     "t": "Ah,",
+     "style": {
+      "warmth": 0.6
+     }
+    }
+   ],
+   "marker.honestly": [
+    {
+     "t": "Honestly,"
+    },
+    {
+     "t": "To be honest,",
+     "style": {
+      "formality": 0.6
+     }
+    },
+    {
+     "t": "Truth be told,",
+     "style": {
+      "eloquence": 0.8
+     }
+    }
+   ],
+   "marker.anyway": [
+    {
+     "t": "Anyway,"
+    },
+    {
+     "t": "In any case,",
+     "style": {
+      "formality": 0.8
+     }
+    }
+   ],
+   "marker.opinion": [
+    {
+     "t": "If you ask me,"
+    },
+    {
+     "t": "The way I see it,",
+     "style": {
+      "eloquence": 0.6
+     }
+    },
+    {
+     "t": "I say",
+     "style": {
+      "assertive": 0.8
+     }
+    },
+    {
+     "t": "Honestly?",
+     "style": {
+      "directness": 0.7
+     }
+    },
+    {
+     "t": "In my opinion,",
+     "style": {
+      "formality": 0.8
+     }
+    }
+   ],
+   "marker.urgent": [
+    {
+     "t": "Quick!"
+    },
+    {
+     "t": "Hurry!",
+     "style": {
+      "energy": 0.9
+     }
+    },
+    {
+     "t": "Now!",
+     "style": {
+      "directness": 0.9
+     }
+    }
+   ],
+   "rel.elaboration": [
+    {
+     "t": "Also,"
+    },
+    {
+     "t": "And"
+    },
+    {
+     "t": "Oh, and",
+     "style": {
+      "formality": 0.2,
+      "warmth": 0.6
+     }
+    },
+    {
+     "t": "Besides that,",
+     "style": {
+      "formality": 0.7
+     }
+    }
+   ],
+   "rel.evidence": [
+    {
+     "t": "I know because"
+    },
+    {
+     "t": "See,",
+     "style": {
+      "formality": 0.3
+     }
+    },
+    {
+     "t": "Trust me,",
+     "style": {
+      "assertive": 0.7
+     }
+    }
+   ],
+   "rel.cause": [
+    {
+     "t": "That's because"
+    },
+    {
+     "t": "See,",
+     "style": {
+      "formality": 0.3
+     }
+    },
+    {
+     "t": "The thing is,",
+     "style": {
+      "formality": 0.4
+     }
+    }
+   ],
+   "rel.consequence": [
+    {
+     "t": "So"
+    },
+    {
+     "t": "Which means",
+     "style": {
+      "eloquence": 0.6
+     },
+     "guards": {
+      "move": [
+       "assert",
+       "explain",
+       "consequence",
+       "elaborate",
+       "warn",
+       "opinion",
+       "evidence",
+       "narrate",
+       "boast",
+       "mourn",
+       "contrast"
+      ]
+     }
+    },
+    {
+     "t": "That's why",
+     "style": {
+      "formality": 0.5
+     },
+     "guards": {
+      "move": [
+       "assert",
+       "explain",
+       "consequence",
+       "elaborate",
+       "warn",
+       "opinion",
+       "evidence",
+       "narrate",
+       "boast",
+       "mourn",
+       "contrast"
+      ]
+     }
+    },
+    {
+     "t": "So please",
+     "guards": {
+      "move": [
+       "request"
+      ]
+     },
+     "style": {
+      "politeness": 0.7
+     }
+    }
+   ],
+   "rel.contrast": [
+    {
+     "t": "But"
+    },
+    {
+     "t": "Then again,",
+     "style": {
+      "eloquence": 0.6
+     }
+    },
+    {
+     "t": "Still,",
+     "style": {
+      "formality": 0.5
+     }
+    }
+   ],
+   "rel.concession": [
+    {
+     "t": "Sure,"
+    },
+    {
+     "t": "Granted,",
+     "style": {
+      "formality": 0.7
+     }
+    }
+   ],
+   "rel.aside": [
+    {
+     "t": ""
+    },
+    {
+     "t": "Ha,",
+     "style": {
+      "humor": 0.8
+     }
+    }
+   ],
+   "rel.condition": [
+    {
+     "t": "Otherwise"
+    },
+    {
+     "t": "Or else",
+     "style": {
+      "hostility": 0.7
+     }
+    }
+   ],
+   "rel.evidence.fronted": [
+    {
+     "t": "So"
+    },
+    {
+     "t": "That's how I know",
+     "guards": {
+      "move": [
+       "assert",
+       "explain",
+       "consequence",
+       "elaborate",
+       "warn",
+       "opinion",
+       "evidence",
+       "narrate",
+       "boast",
+       "mourn",
+       "contrast"
+      ]
+     }
+    },
+    {
+     "t": "Point is,",
+     "style": {
+      "formality": 0.2
+     }
+    }
+   ],
+   "rel.cause.fronted": [
+    {
+     "t": "So"
+    },
+    {
+     "t": "That's why",
+     "style": {
+      "formality": 0.5
+     }
+    }
+   ],
+   "join.cause": [
+    {
+     "t": "because"
+    },
+    {
+     "t": "since",
+     "style": {
+      "formality": 0.6
+     }
+    },
+    {
+     "t": "'cause",
+     "style": {
+      "formality": 0.05
+     },
+     "guards": {
+      "style.formality": "<0.3"
+     }
+    }
+   ],
+   "join.evidence": [
+    {
+     "t": "— I know because"
+    },
+    {
+     "t": ", and I know that because"
+    }
+   ],
+   "join.consequence": [
+    {
+     "t": ", so"
+    },
+    {
+     "t": ", which means",
+     "style": {
+      "eloquence": 0.6
+     }
+    }
+   ],
+   "join.contrast": [
+    {
+     "t": ", but"
+    },
+    {
+     "t": ", though",
+     "style": {
+      "formality": 0.4
+     }
+    }
+   ],
+   "join.elaboration": [
+    {
+     "t": ", and"
+    },
+    {
+     "t": "— and"
+    }
+   ],
+   "join.condition": [
+    {
+     "t": ", or"
+    },
+    {
+     "t": ", or else",
+     "style": {
+      "hostility": 0.7
+     }
+    }
+   ],
+   "addr.stranger": [
+    {
+     "t": "stranger",
+     "style": {
+      "formality": 0.4
+     }
+    },
+    {
+     "t": "traveler",
+     "style": {
+      "formality": 0.6
+     }
+    },
+    {
+     "t": "friend",
+     "style": {
+      "warmth": 0.7
+     }
+    },
+    {
+     "t": "you there",
+     "style": {
+      "directness": 0.8,
+      "warmth": 0.2
+     }
+    },
+    {
+     "t": "wanderer",
+     "style": {
+      "eloquence": 0.7
+     }
+    },
+    {
+     "t": "pal",
+     "style": {
+      "formality": 0.1
+     }
+    }
+   ],
+   "addr.friend": [
+    {
+     "t": "friend",
+     "style": {
+      "warmth": 0.7
+     }
+    },
+    {
+     "t": "buddy",
+     "style": {
+      "formality": 0.1
+     }
+    },
+    {
+     "t": "my friend",
+     "style": {
+      "formality": 0.6,
+      "warmth": 0.8
+     }
+    }
+   ],
+   "addr.hostile": [
+    {
+     "t": "you"
+    },
+    {
+     "t": "pal",
+     "style": {
+      "crudeness": 0.4
+     }
+    },
+    {
+     "t": "friend",
+     "style": {
+      "humor": 0.7
+     }
+    },
+    {
+     "t": "you rat",
+     "tags": [
+      "crude"
+     ],
+     "guards": {
+      "style.crudeness": ">0.45"
+     }
+    }
+   ],
+   "addr.formal": [
+    {
+     "t": "sir or madam"
+    },
+    {
+     "t": "honored guest"
+    }
+   ],
+   "please": [
+    {
+     "t": "please"
+    },
+    {
+     "t": "if you would",
+     "style": {
+      "formality": 0.9
+     }
+    }
+   ],
+   "greet.hello": [
+    {
+     "t": "Hello",
+     "style": {
+      "formality": 0.5
+     }
+    },
+    {
+     "t": "Hey",
+     "style": {
+      "formality": 0.15,
+      "warmth": 0.6
+     }
+    },
+    {
+     "t": "Hi",
+     "style": {
+      "formality": 0.25
+     }
+    },
+    {
+     "t": "Greetings",
+     "style": {
+      "formality": 0.85
+     }
+    },
+    {
+     "t": "Well met",
+     "style": {
+      "formality": 0.75,
+      "eloquence": 0.8
+     }
+    },
+    {
+     "t": "Good day",
+     "style": {
+      "formality": 0.8
+     }
+    },
+    {
+     "t": "Oh, hello",
+     "style": {
+      "surprise": 0.6
+     }
+    },
+    {
+     "t": "Hey there",
+     "style": {
+      "warmth": 0.8,
+      "formality": 0.2
+     }
+    },
+    {
+     "t": "Howdy",
+     "style": {
+      "formality": 0.1,
+      "humor": 0.6
+     }
+    }
+   ],
+   "greet.time": [
+    {
+     "t": "Good morning",
+     "guards": {
+      "situation.morning": "true"
+     }
+    },
+    {
+     "t": "Good evening",
+     "guards": {
+      "situation.evening": "true"
+     }
+    },
+    {
+     "t": "Evening",
+     "guards": {
+      "situation.evening": "true"
+     },
+     "style": {
+      "formality": 0.2
+     }
+    },
+    {
+     "t": "Morning",
+     "guards": {
+      "situation.morning": "true"
+     },
+     "style": {
+      "formality": 0.2
+     }
+    }
+   ],
+   "greet.familiar": [
+    {
+     "t": "Good to see you again",
+     "style": {
+      "warmth": 0.8
+     }
+    },
+    {
+     "t": "Look who it is",
+     "style": {
+      "humor": 0.6,
+      "formality": 0.2
+     }
+    },
+    {
+     "t": "Back again, huh",
+     "style": {
+      "formality": 0.2
+     }
+    },
+    {
+     "t": "There you are",
+     "style": {
+      "warmth": 0.6
+     }
+    },
+    {
+     "t": "Ah, it's you",
+     "style": {
+      "warmth": 0.4
+     }
+    }
+   ],
+   "greet.terse": [
+    {
+     "t": "Hm."
+    },
+    {
+     "t": "Yeah?"
+    },
+    {
+     "t": "You again."
+    }
+   ],
+   "farewell.bye": [
+    {
+     "t": "Take care",
+     "style": {
+      "warmth": 0.8
+     }
+    },
+    {
+     "t": "Safe travels",
+     "style": {
+      "warmth": 0.7,
+      "formality": 0.6
+     }
+    },
+    {
+     "t": "See you around",
+     "style": {
+      "formality": 0.2
+     }
+    },
+    {
+     "t": "Farewell",
+     "style": {
+      "formality": 0.85
+     }
+    },
+    {
+     "t": "Later",
+     "style": {
+      "formality": 0.05
+     }
+    },
+    {
+     "t": "Watch your back out there",
+     "style": {
+      "directness": 0.7
+     }
+    },
+    {
+     "t": "Until next time",
+     "style": {
+      "eloquence": 0.6
+     }
+    },
+    {
+     "t": "Off you go, then",
+     "style": {
+      "warmth": 0.3
+     }
+    }
+   ],
+   "react.fear": [
+    {
+     "t": "Oh no"
+    },
+    {
+     "t": "Not good, not good",
+     "style": {
+      "energy": 0.9
+     }
+    },
+    {
+     "t": "Oh no, no, no",
+     "style": {
+      "fear": 0.8
+     }
+    },
+    {
+     "t": "Uh-oh",
+     "style": {
+      "formality": 0.1
+     }
+    },
+    {
+     "t": "Stay calm, stay calm",
+     "style": {
+      "hedging": 0.7
+     }
+    }
+   ],
+   "react.anger": [
+    {
+     "t": "Unbelievable"
+    },
+    {
+     "t": "That's it",
+     "style": {
+      "directness": 0.8
+     }
+    },
+    {
+     "t": "You've got some nerve",
+     "style": {
+      "eloquence": 0.6
+     }
+    },
+    {
+     "t": "Hey!",
+     "style": {
+      "formality": 0.1
+     }
+    },
+    {
+     "t": "Blast it",
+     "tags": [
+      "crude"
+     ],
+     "guards": {
+      "style.crudeness": ">0.3"
+     }
+    }
+   ],
+   "react.joy": [
+    {
+     "t": "Ha"
+    },
+    {
+     "t": "Wonderful",
+     "style": {
+      "formality": 0.6
+     }
+    },
+    {
+     "t": "Oh, this is great",
+     "style": {
+      "energy": 0.8
+     }
+    },
+    {
+     "t": "What luck",
+     "style": {
+      "eloquence": 0.6
+     }
+    }
+   ],
+   "react.sadness": [
+    {
+     "t": "Oh"
+    },
+    {
+     "t": "Ah"
+    },
+    {
+     "t": "I see"
+    }
+   ],
+   "react.grief": [
+    {
+     "t": "Oh"
+    },
+    {
+     "t": "No"
+    },
+    {
+     "t": "I can't"
+    }
+   ],
+   "react.surprise": [
+    {
+     "t": "Whoa"
+    },
+    {
+     "t": "Huh"
+    },
+    {
+     "t": "Well, would you look at that",
+     "style": {
+      "verbosity": 0.7
+     }
+    },
+    {
+     "t": "What on earth",
+     "style": {
+      "formality": 0.6
+     }
+    }
+   ],
+   "react.disgust": [
+    {
+     "t": "Ugh"
+    },
+    {
+     "t": "Disgusting"
+    }
+   ],
+   "react.trust": [
+    {
+     "t": "Ah, good"
+    },
+    {
+     "t": "Right"
+    }
+   ],
+   "react.anticipation": [
+    {
+     "t": "Finally"
+    },
+    {
+     "t": "Here we go"
+    }
+   ],
+   "react.boredom": [
+    {
+     "t": "Mm"
+    },
+    {
+     "t": "Same as always"
+    }
+   ],
+   "react.neutral": [
+    {
+     "t": "Hm"
+    },
+    {
+     "t": "Right"
+    },
+    {
+     "t": "Well"
+    }
+   ],
+   "joke.generic": [
+    {
+     "t": "At least it's not raining. Yet.",
+     "guards": {
+      "goal": [
+       "small_talk"
+      ],
+      "pred": "!=weather"
+     }
+    },
+    {
+     "t": "Then again, what's life without a little excitement?",
+     "guards": {
+      "goal": [
+       "debate_risk",
+       "warn_danger"
+      ]
+     }
+    }
+   ],
+   "joke.danger": [
+    {
+     "t": "Not that I'm scared. I just run very fast for no reason.",
+     "guards": {
+      "pred": [
+       "danger",
+       "dangerous_place",
+       "risk"
+      ]
+     }
+    },
+    {
+     "t": "I'd go take a look, but I like my head where it is.",
+     "guards": {
+      "pred": [
+       "danger",
+       "dangerous_place",
+       "risk"
+      ]
+     }
+    },
+    {
+     "t": "On the bright side, it keeps the tourists away.",
+     "guards": {
+      "pred": [
+       "danger",
+       "dangerous_place",
+       "risk",
+       "has_loot"
+      ]
+     }
+    }
+   ],
+   "joke.loot": [
+    {
+     "t": "Not that I'm planning anything. Much.",
+     "guards": {
+      "pred": [
+       "has_loot",
+       "found"
+      ]
+     }
+    }
+   ],
+   "joke.self": [
+    {
+     "t": "Not bad for someone who still gets lost in their own house.",
+     "guards": {
+      "move": [
+       "introduce",
+       "boast",
+       "assert"
+      ]
+     }
+    }
+   ],
+   "unknown.topic": [
+    {
+     "t": "I don't know anything about {np:content}"
+    },
+    {
+     "t": "No idea, sorry",
+     "style": {
+      "formality": 0.2
+     }
+    },
+    {
+     "t": "Can't help you there",
+     "style": {
+      "formality": 0.3
+     }
+    },
+    {
+     "t": "I'm afraid I know nothing about {np:content}",
+     "style": {
+      "formality": 0.8
+     }
+    },
+    {
+     "t": "{np:content}? Never heard of it",
+     "style": {
+      "directness": 0.7
+     },
+     "guards": {
+      "kind": [
+       "THING",
+       "PLACE",
+       "STRUCTURE",
+       "ABSTRACT"
+      ]
+     }
+    }
+   ],
+   "accept.yes": [
+    {
+     "t": "Sure",
+     "style": {
+      "formality": 0.3
+     }
+    },
+    {
+     "t": "Alright",
+     "style": {
+      "formality": 0.3
+     }
+    },
+    {
+     "t": "Consider it done",
+     "style": {
+      "assertive": 0.7
+     }
+    },
+    {
+     "t": "Very well",
+     "style": {
+      "formality": 0.85
+     }
+    },
+    {
+     "t": "You've got a deal",
+     "style": {
+      "warmth": 0.6
+     }
+    },
+    {
+     "t": "Fine, fine",
+     "style": {
+      "warmth": 0.2,
+      "patience": 0.2
+     }
+    },
+    {
+     "t": "I'd be glad to",
+     "style": {
+      "warmth": 0.8,
+      "politeness": 0.8
+     }
+    },
+    {
+     "t": "Yeah, I can do that",
+     "style": {
+      "formality": 0.15
+     }
+    }
+   ],
+   "refuse.no": [
+    {
+     "t": "No",
+     "style": {
+      "directness": 0.9
+     }
+    },
+    {
+     "t": "I'd rather not",
+     "style": {
+      "politeness": 0.7
+     }
+    },
+    {
+     "t": "Not a chance",
+     "style": {
+      "directness": 0.8,
+      "warmth": 0.1
+     }
+    },
+    {
+     "t": "I can't do that",
+     "style": {
+      "politeness": 0.5
+     }
+    },
+    {
+     "t": "Forget it",
+     "style": {
+      "formality": 0.1,
+      "warmth": 0.1
+     }
+    },
+    {
+     "t": "I'm afraid I must decline",
+     "style": {
+      "formality": 0.9
+     }
+    },
+    {
+     "t": "Not today",
+     "style": {
+      "humor": 0.5
+     }
+    }
+   ],
+   "agree.yes": [
+    {
+     "t": "Agreed"
+    },
+    {
+     "t": "You're right"
+    },
+    {
+     "t": "Fair point",
+     "style": {
+      "eloquence": 0.6
+     }
+    },
+    {
+     "t": "Yeah, let's do it",
+     "style": {
+      "energy": 0.7,
+      "formality": 0.2
+     }
+    },
+    {
+     "t": "I'm with you",
+     "style": {
+      "warmth": 0.7
+     }
+    }
+   ],
+   "disagree.no": [
+    {
+     "t": "I don't think so"
+    },
+    {
+     "t": "No way",
+     "style": {
+      "directness": 0.8,
+      "formality": 0.1
+     }
+    },
+    {
+     "t": "That's a bad idea",
+     "style": {
+      "directness": 0.8
+     }
+    },
+    {
+     "t": "I have to disagree",
+     "style": {
+      "formality": 0.8
+     }
+    },
+    {
+     "t": "Are you out of your mind",
+     "style": {
+      "anger": 0.6
+     }
+    }
+   ],
+   "thank.thanks": [
+    {
+     "t": "Thank you",
+     "style": {
+      "formality": 0.6
+     }
+    },
+    {
+     "t": "Thanks",
+     "style": {
+      "formality": 0.2
+     }
+    },
+    {
+     "t": "I owe you one",
+     "style": {
+      "warmth": 0.7
+     }
+    },
+    {
+     "t": "Much obliged",
+     "style": {
+      "formality": 0.8,
+      "eloquence": 0.7
+     }
+    },
+    {
+     "t": "That's really kind of you",
+     "style": {
+      "warmth": 0.8
+     }
+    }
+   ],
+   "apologize.sorry": [
+    {
+     "t": "Sorry"
+    },
+    {
+     "t": "I'm sorry"
+    },
+    {
+     "t": "Forgive me",
+     "style": {
+      "formality": 0.8
+     }
+    },
+    {
+     "t": "I hate to say it",
+     "style": {
+      "warmth": 0.6
+     }
+    }
+   ],
+   "dismiss.go": [
+    {
+     "t": "Leave me alone",
+     "style": {
+      "warmth": 0.1
+     }
+    },
+    {
+     "t": "Not now",
+     "style": {
+      "directness": 0.7
+     }
+    },
+    {
+     "t": "I've got nothing to say to you",
+     "style": {
+      "hostility": 0.8
+     }
+    },
+    {
+     "t": "Move along",
+     "style": {
+      "assertive": 0.8
+     }
+    },
+    {
+     "t": "Busy. Go away",
+     "style": {
+      "verbosity": 0.0
+     }
+    },
+    {
+     "t": "Some other time",
+     "style": {
+      "politeness": 0.6
+     }
+    }
+   ],
+   "plead.mercy": [
+    {
+     "t": "Please"
+    },
+    {
+     "t": "Wait, wait"
+    },
+    {
+     "t": "Have mercy",
+     "style": {
+      "formality": 0.7
+     }
+    },
+    {
+     "t": "I don't want any trouble",
+     "style": {
+      "politeness": 0.6
+     }
+    }
+   ],
+   "mourn.lead": [
+    {
+     "t": "I still can't believe it"
+    },
+    {
+     "t": "It doesn't feel real",
+     "style": {
+      "eloquence": 0.6
+     }
+    },
+    {
+     "t": "I keep expecting to see them",
+     "style": {
+      "warmth": 0.8
+     }
+    }
+   ],
+   "wonder.what": [
+    {
+     "t": "What in the world is {np:content}",
+     "style": {
+      "energy": 0.7
+     }
+    },
+    {
+     "t": "I've never seen anything like {np:content}",
+     "style": {
+      "eloquence": 0.5
+     }
+    },
+    {
+     "t": "Now that's something new",
+     "style": {
+      "formality": 0.3
+     }
+    },
+    {
+     "t": "Fascinating",
+     "style": {
+      "eloquence": 0.8,
+      "curiosity": 0.9
+     }
+    }
+   ],
+   "intro.name": [
+    {
+     "t": "I'm {name:self}",
+     "style": {
+      "formality": 0.4
+     }
+    },
+    {
+     "t": "The name's {name:self}",
+     "style": {
+      "formality": 0.2,
+      "assertive": 0.6
+     }
+    },
+    {
+     "t": "My name is {name:self}",
+     "style": {
+      "formality": 0.8
+     }
+    },
+    {
+     "t": "They call me {name:self}",
+     "style": {
+      "eloquence": 0.6
+     }
+    },
+    {
+     "t": "{name:self}",
+     "style": {
+      "verbosity": 0.0,
+      "warmth": 0.2
+     }
+    },
+    {
+     "t": "You can call me {name:self}",
+     "style": {
+      "warmth": 0.7
+     }
+    }
+   ],
+   "intro.tail": [
+    {
+     "t": "Nice to meet you",
+     "style": {
+      "warmth": 0.8
+     }
+    },
+    {
+     "t": "Pleasure",
+     "style": {
+      "formality": 0.7
+     }
+    },
+    {
+     "t": "And you are?",
+     "style": {
+      "curiosity": 0.7
+     }
+    }
+   ],
+   "warn.attention": [
+    {
+     "t": "Watch out",
+     "style": {
+      "urgency": 0.9
+     }
+    },
+    {
+     "t": "Careful",
+     "style": {
+      "warmth": 0.6
+     }
+    },
+    {
+     "t": "Heads up",
+     "style": {
+      "formality": 0.1
+     }
+    },
+    {
+     "t": "A word of warning",
+     "style": {
+      "formality": 0.8
+     }
+    },
+    {
+     "t": "Be careful",
+     "style": {
+      "warmth": 0.6
+     }
+    }
+   ],
+   "warn.lead_formal": [
+    {
+     "t": "I must warn you:"
+    },
+    {
+     "t": "You should know"
+    }
+   ],
+   "warn.tail": [
+    {
+     "t": "Keep your eyes open"
+    },
+    {
+     "t": "Don't say I didn't warn you",
+     "style": {
+      "humor": 0.5
+     }
+    },
+    {
+     "t": "Be ready",
+     "style": {
+      "directness": 0.8
+     }
+    }
+   ],
+   "awareness.heard": [
+    {
+     "t": "Have you heard about {np:topic}?"
+    },
+    {
+     "t": "Did you hear what's going on with {np:topic}?",
+     "style": {
+      "formality": 0.3
+     }
+    },
+    {
+     "t": "You know {np:topic}?",
+     "style": {
+      "formality": 0.1
+     }
+    },
+    {
+     "t": "Has anyone told you about {np:topic}?",
+     "style": {
+      "formality": 0.6
+     }
+    }
+   ],
+   "opinion.lead": [
+    {
+     "t": "If you ask me,"
+    },
+    {
+     "t": "The way I see it,",
+     "style": {
+      "eloquence": 0.6
+     }
+    },
+    {
+     "t": "Honestly,",
+     "style": {
+      "directness": 0.7
+     }
+    },
+    {
+     "t": "Personally,",
+     "style": {
+      "formality": 0.6
+     }
+    }
+   ],
+   "narrate.lead": [
+    {
+     "t": "You won't believe this, but"
+    },
+    {
+     "t": "So,",
+     "style": {
+      "formality": 0.2
+     }
+    },
+    {
+     "t": "Here's the thing:"
+    },
+    {
+     "t": "Let me tell you something:",
+     "style": {
+      "verbosity": 0.8
+     }
+    }
+   ],
+   "boast.tail": [
+    {
+     "t": "Not bad, huh?"
+    },
+    {
+     "t": "Pretty impressive, if I say so myself.",
+     "style": {
+      "assertive": 0.8
+     }
+    },
+    {
+     "t": "Just saying.",
+     "style": {
+      "formality": 0.2
+     }
+    }
+   ],
+   "recall.lead": [
+    {
+     "t": "Remember when"
+    },
+    {
+     "t": "Do you remember when",
+     "style": {
+      "formality": 0.6
+     }
+    }
+   ],
+   "propose.lead": [
+    {
+     "t": "How about"
+    },
+    {
+     "t": "What do you say"
+    }
+   ],
+   "offer.lead": [
+    {
+     "t": "Tell you what:"
+    },
+    {
+     "t": "Here's my offer:",
+     "style": {
+      "formality": 0.6
+     }
+    },
+    {
+     "t": "I'll make you a deal:",
+     "style": {
+      "warmth": 0.6
+     }
+    }
+   ],
+   "request.soft": [
+    {
+     "t": "Could you"
+    },
+    {
+     "t": "Would you"
+    },
+    {
+     "t": "Can you",
+     "style": {
+      "formality": 0.2
+     }
+    }
+   ],
+   "demand.tail": [
+    {
+     "t": "Now."
+    },
+    {
+     "t": "Nice and slow.",
+     "style": {
+      "eloquence": 0.6
+     }
+    },
+    {
+     "t": "Don't make this difficult.",
+     "style": {
+      "politeness": 0.3
+     }
+    },
+    {
+     "t": "And no funny business.",
+     "style": {
+      "humor": 0.4
+     }
+    }
+   ],
+   "threat.lead": [
+    {
+     "t": "Unless you want trouble,"
+    },
+    {
+     "t": "Try anything and"
+    },
+    {
+     "t": "Make one wrong move and",
+     "style": {
+      "directness": 0.8
+     }
+    }
+   ],
+   "uncertain.tail": [
+    {
+     "t": "I think."
+    },
+    {
+     "t": "Maybe."
+    },
+    {
+     "t": "Probably."
+    }
+   ],
+   "fallback.generic": [
+    {
+     "t": "Hm"
+    },
+    {
+     "t": "Well"
+    }
+   ],
+   "fallback.greet": [
+    {
+     "t": "Hello"
+    },
+    {
+     "t": "Hey"
+    }
+   ],
+   "fallback.introduce": [
+    {
+     "t": "I'm {name:self}"
+    },
+    {
+     "t": "Hello"
+    }
+   ],
+   "fallback.warn": [
+    {
+     "t": "Careful out there"
+    },
+    {
+     "t": "Watch yourself"
+    }
+   ],
+   "fallback.no_news": [
+    {
+     "t": "Nothing new, really"
+    },
+    {
+     "t": "It's been quiet"
+    }
+   ],
+   "fallback.dont_know": [
+    {
+     "t": "I don't know"
+    },
+    {
+     "t": "No idea"
+    }
+   ],
+   "fallback.demand": [
+    {
+     "t": "Pay up"
+    },
+    {
+     "t": "Hand it over"
+    }
+   ],
+   "fallback.trade": [
+    {
+     "t": "I've got nothing to trade right now"
+    }
+   ],
+   "fallback.request": [
+    {
+     "t": "Could you help me?"
+    }
+   ],
+   "fallback.accept": [
+    {
+     "t": "Alright"
+    },
+    {
+     "t": "Okay"
+    }
+   ],
+   "fallback.refuse": [
+    {
+     "t": "No"
+    },
+    {
+     "t": "I can't"
+    }
+   ],
+   "fallback.report": [
+    {
+     "t": "Still working on it"
+    }
+   ],
+   "fallback.opinion": [
+    {
+     "t": "I don't know about this"
+    }
+   ],
+   "fallback.ack": [
+    {
+     "t": "Hm"
+    },
+    {
+     "t": "I see"
+    }
+   ],
+   "fallback.attacked": [
+    {
+     "t": "Hey!"
+    },
+    {
+     "t": "Stop!"
+    }
+   ],
+   "fallback.mourn": [
+    {
+     "t": "I miss them"
+    }
+   ],
+   "fallback.small_talk": [
+    {
+     "t": "Nice day"
+    },
+    {
+     "t": "Quiet out here"
+    }
+   ],
+   "fallback.thank": [
+    {
+     "t": "Thanks"
+    }
+   ],
+   "fallback.farewell": [
+    {
+     "t": "Bye"
+    },
+    {
+     "t": "See you"
+    }
+   ],
+   "fallback.wonder": [
+    {
+     "t": "Huh, what's that"
+    }
+   ],
+   "fallback.boast": [
+    {
+     "t": "I've done alright for myself"
+    }
+   ],
+   "fallback.hum": [
+    {
+     "t": "Hm"
+    },
+    {
+     "t": "Mm-hm"
+    }
+   ],
+   "fallback.dismiss": [
+    {
+     "t": "Not now"
+    }
+   ],
+   "fallback.plead": [
+    {
+     "t": "Please, don't"
+    }
+   ],
+   "fallback.ask": [
+    {
+     "t": "Can I ask you something?"
+    }
+   ],
+   "noun.zombie": [
+    {
+     "t": "zombie"
+    },
+    {
+     "t": "walking corpse",
+     "style": {
+      "eloquence": 0.9
+     }
+    },
+    {
+     "t": "rotter",
+     "style": {
+      "formality": 0.05,
+      "crudeness": 0.5
+     }
+    }
+   ],
+   "noun.creeper": [
+    {
+     "t": "creeper"
+    }
+   ],
+   "noun.skeleton": [
+    {
+     "t": "skeleton"
+    },
+    {
+     "t": "bone archer",
+     "style": {
+      "eloquence": 0.8
+     }
+    }
+   ],
+   "noun.player": [
+    {
+     "t": "outsider"
+    },
+    {
+     "t": "newcomer"
+    }
+   ],
+   "value.emerald": [
+    {
+     "t": "emeralds"
+    }
+   ],
+   "greet.wary_q": [
+    {
+     "t": "Who goes there",
+     "style": {
+      "formality": 0.6
+     }
+    },
+    {
+     "t": "Who are you",
+     "style": {
+      "directness": 0.8
+     }
+    },
+    {
+     "t": "Can I help you",
+     "style": {
+      "politeness": 0.6
+     }
+    }
+   ],
+   "greet.wary_cmd": [
+    {
+     "t": "Stay where I can see you",
+     "style": {
+      "directness": 0.8
+     }
+    },
+    {
+     "t": "That's close enough",
+     "style": {
+      "assertive": 0.7
+     }
+    }
+   ],
+   "greet.gruff": [
+    {
+     "t": "What do you want",
+     "style": {
+      "hostility": 0.5
+     }
+    },
+    {
+     "t": "Yeah",
+     "style": {
+      "verbosity": 0.0
+     }
+    },
+    {
+     "t": "Need something",
+     "style": {
+      "formality": 0.2
+     }
+    }
+   ]
+  }
+ }
+}

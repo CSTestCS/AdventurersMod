@@ -1,0 +1,1221 @@
+{
+ "strategies": [
+  {
+   "id": "greet.simple",
+   "goal": "greet",
+   "units": [
+    {
+     "move": "greet",
+     "bind": "@listener"
+    }
+   ],
+   "operators": {
+    "greeting": false
+   }
+  },
+  {
+   "id": "greet.news",
+   "goal": "greet",
+   "units": [
+    {
+     "move": "greet",
+     "bind": "@listener"
+    },
+    {
+     "move": "assert",
+     "bind": "news",
+     "opt": 0.6
+    }
+   ],
+   "operators": {
+    "greeting": false
+   },
+   "style": {
+    "verbosity": 0.7
+   }
+  },
+  {
+   "id": "greet.mood",
+   "goal": "greet",
+   "units": [
+    {
+     "move": "greet",
+     "bind": "@listener"
+    },
+    {
+     "move": "assert",
+     "bind": "mood_fact",
+     "opt": 0.6
+    }
+   ],
+   "operators": {
+    "greeting": false
+   },
+   "style": {
+    "openness": 0.7
+   }
+  },
+  {
+   "id": "intro.plain",
+   "goal": "introduce_self",
+   "units": [
+    {
+     "move": "introduce",
+     "bind": "identity",
+     "children": [
+      {
+       "move": "elaborate",
+       "bind": "occupation",
+       "rel": "elaboration",
+       "opt": 0.7
+      },
+      {
+       "move": "elaborate",
+       "bind": "home",
+       "rel": "elaboration",
+       "opt": 0.5
+      },
+      {
+       "move": "elaborate",
+       "bind": "dream",
+       "rel": "elaboration",
+       "opt": 0.35,
+       "style": {
+        "openness": 0.7
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "intro.role_first",
+   "goal": "introduce_self",
+   "style": {
+    "assertive": 0.6
+   },
+   "units": [
+    {
+     "move": "assert",
+     "bind": "occupation"
+    },
+    {
+     "move": "introduce",
+     "bind": "identity"
+    },
+    {
+     "move": "assert",
+     "bind": "companion",
+     "opt": 0.4
+    }
+   ]
+  },
+  {
+   "id": "intro.guarded",
+   "goal": "introduce_self",
+   "style": {
+    "openness": 0.2,
+    "warmth": 0.3
+   },
+   "guards": {
+    "style.openness": "<0.5"
+   },
+   "units": [
+    {
+     "move": "introduce",
+     "bind": "identity"
+    }
+   ],
+   "operators": {
+    "greeting": false,
+    "aside": false,
+    "elaboration": false
+   }
+  },
+  {
+   "id": "warn.direct",
+   "goal": "warn_danger",
+   "style": {
+    "directness": 0.7
+   },
+   "units": [
+    {
+     "move": "warn",
+     "bind": "danger",
+     "children": [
+      {
+       "move": "evidence",
+       "bind": "evidence",
+       "rel": "evidence",
+       "opt": 0.5,
+       "pos": "either"
+      },
+      {
+       "move": "explain",
+       "bind": "cause",
+       "rel": "cause",
+       "opt": 0.4
+      },
+      {
+       "move": "request",
+       "bind": "response",
+       "rel": "consequence",
+       "opt": 0.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "warn.story",
+   "goal": "warn_danger",
+   "style": {
+    "verbosity": 0.8,
+    "urgency": 0.2
+   },
+   "units": [
+    {
+     "move": "narrate",
+     "bind": "evidence"
+    },
+    {
+     "move": "warn",
+     "bind": "danger",
+     "children": [
+      {
+       "move": "request",
+       "bind": "response",
+       "rel": "consequence",
+       "opt": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "warn.urgent",
+   "goal": "warn_danger",
+   "style": {
+    "urgency": 0.9,
+    "verbosity": 0.1
+   },
+   "units": [
+    {
+     "move": "request",
+     "bind": "response"
+    },
+    {
+     "move": "warn",
+     "bind": "danger"
+    }
+   ],
+   "operators": {
+    "greeting": false,
+    "aside": false,
+    "elaboration": false
+   }
+  },
+  {
+   "id": "warn.update",
+   "goal": "warn_danger",
+   "style": {
+    "directness": 0.8,
+    "verbosity": 0.2
+   },
+   "units": [
+    {
+     "move": "warn",
+     "bind": "danger"
+    }
+   ],
+   "operators": {
+    "greeting": false,
+    "aside": false
+   }
+  },
+  {
+   "id": "news.tell",
+   "goal": "share_news",
+   "units": [
+    {
+     "move": "assert",
+     "bind": "news",
+     "children": [
+      {
+       "move": "evidence",
+       "bind": "evidence",
+       "rel": "evidence",
+       "opt": 0.4,
+       "pos": "either"
+      },
+      {
+       "move": "consequence",
+       "bind": "consequence",
+       "rel": "consequence",
+       "opt": 0.4
+      },
+      {
+       "move": "opinion",
+       "bind": "opinion",
+       "rel": "elaboration",
+       "opt": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "news.gossip",
+   "goal": "share_news",
+   "style": {
+    "warmth": 0.6,
+    "verbosity": 0.7,
+    "openness": 0.7
+   },
+   "units": [
+    {
+     "move": "check_awareness",
+     "bind": "news"
+    },
+    {
+     "move": "assert",
+     "bind": "news"
+    },
+    {
+     "move": "opinion",
+     "bind": "opinion",
+     "opt": 0.6
+    }
+   ],
+   "operators": {
+    "elaboration": true
+   }
+  },
+  {
+   "id": "news.story",
+   "goal": "share_news",
+   "style": {
+    "verbosity": 0.9
+   },
+   "units": [
+    {
+     "move": "narrate",
+     "bind": "evidence"
+    },
+    {
+     "move": "assert",
+     "bind": "news",
+     "children": [
+      {
+       "move": "opinion",
+       "bind": "opinion",
+       "rel": "elaboration",
+       "opt": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "answer.direct",
+   "goal": "answer",
+   "units": [
+    {
+     "move": "assert",
+     "bind": "answer",
+     "children": [
+      {
+       "move": "evidence",
+       "bind": "evidence",
+       "rel": "evidence",
+       "opt": 0.4
+      },
+      {
+       "move": "elaborate",
+       "bind": "elaboration",
+       "rel": "elaboration",
+       "opt": 0.5
+      }
+     ]
+    }
+   ],
+   "operators": {
+    "greeting": false
+   }
+  },
+  {
+   "id": "answer.terse",
+   "goal": "answer",
+   "style": {
+    "verbosity": 0.1
+   },
+   "units": [
+    {
+     "move": "assert",
+     "bind": "answer"
+    }
+   ],
+   "operators": {
+    "greeting": false,
+    "aside": false,
+    "elaboration": false
+   }
+  },
+  {
+   "id": "unknown.admit",
+   "goal": "answer_unknown",
+   "units": [
+    {
+     "move": "uncertainty",
+     "bind": "topic"
+    }
+   ],
+   "operators": {
+    "greeting": false
+   }
+  },
+  {
+   "id": "extort.blunt",
+   "goal": "demand_payment",
+   "style": {
+    "directness": 0.9
+   },
+   "units": [
+    {
+     "move": "demand",
+     "bind": "demand",
+     "children": [
+      {
+       "move": "threaten",
+       "bind": "threat",
+       "rel": "consequence",
+       "opt": 0.6
+      }
+     ]
+    }
+   ],
+   "operators": {
+    "greeting": false,
+    "aside": false,
+    "elaboration": false
+   }
+  },
+  {
+   "id": "extort.mock_polite",
+   "goal": "demand_payment",
+   "style": {
+    "humor": 0.6,
+    "eloquence": 0.6,
+    "politeness": 0.4
+   },
+   "units": [
+    {
+     "move": "greet",
+     "bind": "@listener"
+    },
+    {
+     "move": "assert",
+     "bind": "reason",
+     "opt": 0.5
+    },
+    {
+     "move": "demand",
+     "bind": "demand"
+    },
+    {
+     "move": "threaten",
+     "bind": "threat",
+     "opt": 0.7
+    }
+   ],
+   "operators": {
+    "greeting": false,
+    "elaboration": false
+   }
+  },
+  {
+   "id": "extort.threat_first",
+   "goal": "demand_payment",
+   "style": {
+    "hostility": 0.9
+   },
+   "units": [
+    {
+     "move": "threaten",
+     "bind": "threat"
+    },
+    {
+     "move": "demand",
+     "bind": "demand"
+    }
+   ],
+   "operators": {
+    "greeting": false,
+    "aside": false,
+    "elaboration": false
+   }
+  },
+  {
+   "id": "trade.offer",
+   "goal": "offer_trade",
+   "units": [
+    {
+     "move": "offer",
+     "bind": "offer",
+     "children": [
+      {
+       "move": "explain",
+       "bind": "reason",
+       "rel": "cause",
+       "opt": 0.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trade.ask",
+   "goal": "offer_trade",
+   "style": {
+    "politeness": 0.7
+   },
+   "units": [
+    {
+     "move": "assert",
+     "bind": "reason",
+     "opt": 0.5
+    },
+    {
+     "move": "offer",
+     "bind": "offer"
+    }
+   ]
+  },
+  {
+   "id": "help.ask",
+   "goal": "request_help",
+   "units": [
+    {
+     "move": "request",
+     "bind": "request",
+     "children": [
+      {
+       "move": "explain",
+       "bind": "reason",
+       "rel": "cause",
+       "opt": 0.6,
+       "pos": "either"
+      },
+      {
+       "move": "offer",
+       "bind": "reward",
+       "rel": "consequence",
+       "opt": 0.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "help.need_first",
+   "goal": "request_help",
+   "style": {
+    "verbosity": 0.6,
+    "politeness": 0.7
+   },
+   "units": [
+    {
+     "move": "assert",
+     "bind": "reason"
+    },
+    {
+     "move": "request",
+     "bind": "request"
+    },
+    {
+     "move": "promise",
+     "bind": "reward",
+     "opt": 0.5
+    }
+   ]
+  },
+  {
+   "id": "accept.simple",
+   "goal": "accept_task",
+   "units": [
+    {
+     "move": "accept",
+     "bind": "task"
+    },
+    {
+     "move": "promise",
+     "bind": "task",
+     "opt": 0.7
+    }
+   ],
+   "operators": {
+    "greeting": false
+   }
+  },
+  {
+   "id": "accept.conditional",
+   "goal": "accept_task",
+   "style": {
+    "assertive": 0.7,
+    "greed": 0.7
+   },
+   "units": [
+    {
+     "move": "accept",
+     "bind": "task"
+    },
+    {
+     "move": "assert",
+     "bind": "condition"
+    }
+   ],
+   "operators": {
+    "greeting": false
+   }
+  },
+  {
+   "id": "accept.eager",
+   "goal": "accept_task",
+   "style": {
+    "energy": 0.8,
+    "warmth": 0.7
+   },
+   "units": [
+    {
+     "move": "promise",
+     "bind": "task",
+     "children": [
+      {
+       "move": "explain",
+       "bind": "reason",
+       "rel": "cause",
+       "opt": 0.5
+      }
+     ]
+    }
+   ],
+   "operators": {
+    "greeting": false
+   }
+  },
+  {
+   "id": "refuse.plain",
+   "goal": "refuse_task",
+   "units": [
+    {
+     "move": "refuse",
+     "bind": "task",
+     "children": [
+      {
+       "move": "explain",
+       "bind": "reason",
+       "rel": "cause",
+       "opt": 0.6
+      }
+     ]
+    }
+   ],
+   "operators": {
+    "greeting": false
+   }
+  },
+  {
+   "id": "refuse.apologetic",
+   "goal": "refuse_task",
+   "style": {
+    "politeness": 0.8,
+    "warmth": 0.7
+   },
+   "units": [
+    {
+     "move": "apologize"
+    },
+    {
+     "move": "refuse",
+     "bind": "task"
+    },
+    {
+     "move": "explain",
+     "bind": "reason",
+     "opt": 0.7
+    }
+   ],
+   "operators": {
+    "greeting": false
+   }
+  },
+  {
+   "id": "report.status",
+   "goal": "report",
+   "units": [
+    {
+     "move": "assert",
+     "bind": "report",
+     "children": [
+      {
+       "move": "elaborate",
+       "bind": "detail",
+       "rel": "elaboration",
+       "opt": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "debate.opinion",
+   "goal": "debate_risk",
+   "units": [
+    {
+     "move": "opinion",
+     "bind": "opinion",
+     "children": [
+      {
+       "move": "explain",
+       "bind": "reason",
+       "rel": "cause",
+       "opt": 0.6,
+       "pos": "either"
+      },
+      {
+       "move": "evidence",
+       "bind": "evidence",
+       "rel": "evidence",
+       "opt": 0.4
+      }
+     ]
+    },
+    {
+     "move": "propose",
+     "bind": "proposal",
+     "opt": 0.6
+    }
+   ],
+   "operators": {
+    "greeting": false
+   }
+  },
+  {
+   "id": "debate.propose_first",
+   "goal": "debate_risk",
+   "style": {
+    "assertive": 0.8,
+    "directness": 0.8
+   },
+   "units": [
+    {
+     "move": "propose",
+     "bind": "proposal"
+    },
+    {
+     "move": "opinion",
+     "bind": "opinion",
+     "children": [
+      {
+       "move": "explain",
+       "bind": "reason",
+       "rel": "cause",
+       "opt": 0.5
+      }
+     ]
+    }
+   ],
+   "operators": {
+    "greeting": false
+   }
+  },
+  {
+   "id": "debate.story",
+   "goal": "debate_risk",
+   "style": {
+    "verbosity": 0.8
+   },
+   "units": [
+    {
+     "move": "narrate",
+     "bind": "evidence"
+    },
+    {
+     "move": "opinion",
+     "bind": "opinion"
+    },
+    {
+     "move": "propose",
+     "bind": "proposal",
+     "opt": 0.5
+    }
+   ],
+   "operators": {
+    "greeting": false
+   }
+  },
+  {
+   "id": "respond.agree",
+   "goal": "respond_proposal",
+   "guards": {
+    "bound.agree": "true"
+   },
+   "units": [
+    {
+     "move": "agree",
+     "children": [
+      {
+       "move": "explain",
+       "bind": "reason",
+       "rel": "cause",
+       "opt": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "respond.disagree",
+   "goal": "respond_proposal",
+   "guards": {
+    "bound.disagree": "true"
+   },
+   "units": [
+    {
+     "move": "disagree",
+     "children": [
+      {
+       "move": "explain",
+       "bind": "reason",
+       "rel": "cause",
+       "opt": 0.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "respond.stance",
+   "goal": "respond_proposal",
+   "units": [
+    {
+     "move": "opinion",
+     "bind": "stance",
+     "children": [
+      {
+       "move": "explain",
+       "bind": "reason",
+       "rel": "cause",
+       "opt": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "attacked.angry",
+   "goal": "react_attacked",
+   "guards": {
+    "style.assertive": ">0.4"
+   },
+   "units": [
+    {
+     "move": "react",
+     "bind": "@emotion"
+    },
+    {
+     "move": "threaten",
+     "bind": "threat",
+     "opt": 0.7
+    }
+   ],
+   "operators": {
+    "greeting": false,
+    "reaction": false,
+    "aside": false
+   }
+  },
+  {
+   "id": "attacked.question",
+   "goal": "react_attacked",
+   "units": [
+    {
+     "move": "ask_wh",
+     "bind": "attack"
+    },
+    {
+     "move": "threaten",
+     "bind": "threat",
+     "opt": 0.4
+    }
+   ],
+   "operators": {
+    "greeting": false
+   }
+  },
+  {
+   "id": "attacked.plead",
+   "goal": "react_attacked",
+   "guards": {
+    "mood.fear": ">0.3"
+   },
+   "units": [
+    {
+     "move": "react",
+     "bind": "@emotion"
+    },
+    {
+     "move": "plead",
+     "bind": "plea"
+    }
+   ],
+   "operators": {
+    "greeting": false,
+    "reaction": false
+   }
+  },
+  {
+   "id": "mourn.grief",
+   "goal": "mourn",
+   "units": [
+    {
+     "move": "mourn",
+     "bind": "death",
+     "children": [
+      {
+       "move": "explain",
+       "bind": "cause",
+       "rel": "cause",
+       "opt": 0.4
+      }
+     ]
+    },
+    {
+     "move": "recall",
+     "bind": "memory",
+     "opt": 0.6
+    }
+   ],
+   "operators": {
+    "aside": false
+   }
+  },
+  {
+   "id": "mourn.memory_first",
+   "goal": "mourn",
+   "style": {
+    "verbosity": 0.8,
+    "warmth": 0.7
+   },
+   "units": [
+    {
+     "move": "recall",
+     "bind": "memory"
+    },
+    {
+     "move": "mourn",
+     "bind": "death"
+    }
+   ],
+   "operators": {
+    "aside": false
+   }
+  },
+  {
+   "id": "smalltalk.observe",
+   "goal": "small_talk",
+   "units": [
+    {
+     "move": "assert",
+     "bind": "topic",
+     "children": [
+      {
+       "move": "opinion",
+       "bind": "opinion",
+       "rel": "elaboration",
+       "opt": 0.6
+      }
+     ]
+    },
+    {
+     "move": "ask_yn",
+     "bind": "question",
+     "opt": 0.5
+    }
+   ]
+  },
+  {
+   "id": "smalltalk.ask",
+   "goal": "small_talk",
+   "style": {
+    "curiosity": 0.7,
+    "warmth": 0.7
+   },
+   "units": [
+    {
+     "move": "ask_yn",
+     "bind": "question"
+    },
+    {
+     "move": "assert",
+     "bind": "topic",
+     "opt": 0.5
+    }
+   ]
+  },
+  {
+   "id": "smalltalk.opinion",
+   "goal": "small_talk",
+   "style": {
+    "assertive": 0.6
+   },
+   "units": [
+    {
+     "move": "opinion",
+     "bind": "opinion"
+    },
+    {
+     "move": "assert",
+     "bind": "topic",
+     "opt": 0.4
+    }
+   ]
+  },
+  {
+   "id": "thank.simple",
+   "goal": "thank",
+   "units": [
+    {
+     "move": "thank",
+     "bind": "favor"
+    },
+    {
+     "move": "promise",
+     "bind": "promise",
+     "opt": 0.4
+    }
+   ],
+   "operators": {
+    "greeting": false
+   }
+  },
+  {
+   "id": "farewell.simple",
+   "goal": "farewell",
+   "units": [
+    {
+     "move": "farewell"
+    }
+   ],
+   "operators": {
+    "greeting": false,
+    "aside": false,
+    "elaboration": false
+   }
+  },
+  {
+   "id": "wonder.exclaim",
+   "goal": "wonder_unknown",
+   "units": [
+    {
+     "move": "wonder",
+     "bind": "unknown"
+    },
+    {
+     "move": "ask_wh",
+     "bind": "question",
+     "opt": 0.5
+    }
+   ],
+   "operators": {
+    "greeting": false
+   }
+  },
+  {
+   "id": "wonder.question",
+   "goal": "wonder_unknown",
+   "style": {
+    "curiosity": 0.9
+   },
+   "units": [
+    {
+     "move": "ask_wh",
+     "bind": "question"
+    },
+    {
+     "move": "wonder",
+     "bind": "unknown",
+     "opt": 0.5
+    }
+   ],
+   "operators": {
+    "greeting": false
+   }
+  },
+  {
+   "id": "wonder.observe",
+   "goal": "wonder_unknown",
+   "style": {
+    "verbosity": 0.6
+   },
+   "units": [
+    {
+     "move": "assert",
+     "bind": "observation"
+    },
+    {
+     "move": "wonder",
+     "bind": "unknown"
+    }
+   ],
+   "operators": {
+    "greeting": false
+   }
+  },
+  {
+   "id": "boast.plain",
+   "goal": "boast",
+   "units": [
+    {
+     "move": "boast",
+     "bind": "achievement",
+     "children": [
+      {
+       "move": "elaborate",
+       "bind": "elaboration",
+       "rel": "elaboration",
+       "opt": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gear.compare",
+   "goal": "comment_gear",
+   "units": [
+    {
+     "move": "assert",
+     "bind": "comparison",
+     "children": [
+      {
+       "move": "opinion",
+       "bind": "opinion",
+       "rel": "elaboration",
+       "opt": 0.5
+      }
+     ]
+    }
+   ],
+   "operators": {
+    "greeting": false
+   }
+  },
+  {
+   "id": "bark.observe",
+   "goal": "bark",
+   "units": [
+    {
+     "move": "assert",
+     "bind": "observation"
+    }
+   ],
+   "operators": {
+    "greeting": false,
+    "elaboration": false
+   }
+  },
+  {
+   "id": "bark.react",
+   "goal": "bark",
+   "units": [
+    {
+     "move": "react",
+     "bind": "@emotion"
+    },
+    {
+     "move": "assert",
+     "bind": "observation",
+     "opt": 0.6
+    }
+   ],
+   "operators": {
+    "greeting": false,
+    "elaboration": false,
+    "reaction": false
+   }
+  },
+  {
+   "id": "dismiss.plain",
+   "goal": "dismiss",
+   "units": [
+    {
+     "move": "dismiss"
+    }
+   ],
+   "operators": {
+    "greeting": false,
+    "aside": false,
+    "elaboration": false,
+    "reaction": false
+   }
+  },
+  {
+   "id": "plead.plain",
+   "goal": "plead",
+   "units": [
+    {
+     "move": "plead",
+     "bind": "plea",
+     "children": [
+      {
+       "move": "explain",
+       "bind": "reason",
+       "rel": "cause",
+       "opt": 0.6
+      }
+     ]
+    }
+   ],
+   "operators": {
+    "greeting": false
+   }
+  },
+  {
+   "id": "ask.plain",
+   "goal": "ask",
+   "units": [
+    {
+     "move": "ask_wh",
+     "bind": "question",
+     "children": [
+      {
+       "move": "explain",
+       "bind": "reason",
+       "rel": "cause",
+       "opt": 0.4,
+       "pos": "either"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ask.reason_first",
+   "goal": "ask",
+   "style": {
+    "verbosity": 0.7
+   },
+   "units": [
+    {
+     "move": "assert",
+     "bind": "reason"
+    },
+    {
+     "move": "ask_wh",
+     "bind": "question"
+    }
+   ]
+  }
+ ]
+}
