@@ -1989,8 +1989,7 @@
      "guards": {
       "pred": [
        "danger",
-       "dangerous_place",
-       "risk"
+       "dangerous_place"
       ]
      }
     },
@@ -1999,8 +1998,7 @@
      "guards": {
       "pred": [
        "danger",
-       "dangerous_place",
-       "risk"
+       "dangerous_place"
       ]
      }
     },
@@ -2010,9 +2008,16 @@
       "pred": [
        "danger",
        "dangerous_place",
-       "risk",
-       "has_loot"
-      ]
+       "risk"
+      ],
+      "state": "!=worth_it"
+     }
+    },
+    {
+     "t": "Fortune favors the bold. Or so I keep telling myself.",
+     "guards": {
+      "pred": "risk",
+      "state": "worth_it"
      }
     }
    ],

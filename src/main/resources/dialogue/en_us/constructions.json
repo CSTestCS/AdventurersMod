@@ -427,7 +427,8 @@
     {
      "clause": "content"
     }
-   ]
+   ],
+   "weight": 0.25
   },
   {
    "id": "warn.attention",

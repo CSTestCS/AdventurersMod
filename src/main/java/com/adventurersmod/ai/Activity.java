@@ -31,7 +31,7 @@ public abstract class Activity {
     /** Utility is recomputed by the provider; activities may refine it while running (e.g. progress makes it stickier). */
     public double stickiness() { return 0.12; }
 
-    final Status step(ServerLevel level) {
+    public final Status step(ServerLevel level) {
         ticks++;
         if (ticks > timeout) return Status.FAILED;
         return tick(level);

@@ -35,9 +35,15 @@ public final class AdventurersCommand {
                     .executes(c -> spawn(c, StringArgumentType.getString(c, "archetype")))))
             .then(Commands.literal("group").then(Commands.argument("kind", StringArgumentType.word()).suggests((c, b) -> { for (String k : List.of("settlement", "crew", "bandits", "hunters", "merchant", "homestead", "explorer", "wanderer")) b.suggest(k); return b.buildFuture(); })
                 .executes(AdventurersCommand::group)))
-            .then(Commands.literal("inspect").executes(AdventurersCommand::inspect))
-            .then(Commands.literal("lore").executes(AdventurersCommand::lore))
-            .then(Commands.literal("trace").executes(AdventurersCommand::trace))
+            .then(Commands.literal("inspect").executes(AdventurersCommand::inspect).then(Commands.argument("name", StringArgumentType.word()).executes(AdventurersCommand::inspect)))
+            .then(Commands.literal("list").executes(AdventurersCommand::list))
+            .then(Commands.literal("dream").then(Commands.argument("name", StringArgumentType.word()).then(Commands.argument("template", StringArgumentType.greedyString()).executes(c -> {
+                Adventurer a = target(c); if (a == null) return ok(c, "No such adventurer");
+                Dream dr = new Dream("build", StringArgumentType.getString(c, "template"), "house", 1.0);
+                a.persona.dreams.add(0, dr); a.mind.interrupt(c.getSource().getLevel());
+                return ok(c, a.name() + " now dreams of building " + dr.target); }))))
+            .then(Commands.literal("lore").executes(AdventurersCommand::lore).then(Commands.argument("name", StringArgumentType.word()).executes(AdventurersCommand::lore)))
+            .then(Commands.literal("trace").executes(AdventurersCommand::trace).then(Commands.argument("name", StringArgumentType.word()).executes(AdventurersCommand::trace)))
             .then(Commands.literal("tracemode").then(Commands.argument("on", BoolArgumentType.bool()).executes(c -> { DialogueService.traceAll = BoolArgumentType.getBool(c, "on"); return ok(c, "Dialogue tracing " + (DialogueService.traceAll ? "on" : "off")); })))
             .then(Commands.literal("preview").then(Commands.argument("goal", StringArgumentType.word()).suggests((c, b) -> { DialogueService.engine().content().goals.keySet().forEach(b::suggest); return b.buildFuture(); })
                 .executes(c -> preview(c, 6)).then(Commands.argument("count", IntegerArgumentType.integer(1, 30)).executes(c -> preview(c, IntegerArgumentType.getInteger(c, "count"))))))
@@ -81,6 +87,13 @@ public final class AdventurersCommand {
     }
 
     static Adventurer target(CommandContext<CommandSourceStack> c) {
+        String name = null;
+        try { name = StringArgumentType.getString(c, "name"); } catch (IllegalArgumentException ignored) {}
+        if (name != null) {
+            for (ServerLevel l : c.getSource().getServer().getAllLevels())
+                for (Entity x : l.getAllEntities()) if (x instanceof Adventurer a && a.name().equalsIgnoreCase(name)) return a;
+            return null;
+        }
         Entity e = c.getSource().getEntity();
         if (e == null) return null;
         Vec3 eye = e.getEyePosition(), look = e.getViewVector(1);
@@ -91,6 +104,16 @@ public final class AdventurersCommand {
             if (to.lengthSqr() < bd) { bd = to.lengthSqr(); best = a; }
         }
         return best;
+    }
+
+    static int list(CommandContext<CommandSourceStack> c) {
+        int n = 0;
+        for (ServerLevel l : c.getSource().getServer().getAllLevels()) for (Entity x : l.getAllEntities()) if (x instanceof Adventurer a) {
+            n++;
+            line(c, String.format("%s the %s @%s hp %.0f doing %s%s | \"%s\"", a.name(), a.persona.archetype.noun, a.blockPosition().toShortString(), a.getHealth(), a.mind.currentKey,
+                a.mind.group != null ? " [" + a.mind.group.kind + ":" + a.mind.group.phase + "]" : "", a.lastLine), ChatFormatting.WHITE);
+        }
+        return ok(c, n + " adventurers loaded");
     }
 
     static int inspect(CommandContext<CommandSourceStack> c) {
@@ -105,7 +128,7 @@ public final class AdventurersCommand {
         p.skills.entrySet().stream().sorted((x, y) -> Double.compare(y.getValue(), x.getValue())).limit(5).forEach(e -> sk.append(e.getKey()).append('=').append(String.format("%.2f ", e.getValue())));
         line(c, sk.toString(), ChatFormatting.GRAY);
         line(c, "Mood: " + p.moodObj().dominant() + " " + p.mood + " | food " + String.format("%.1f", p.needs.food) + " fatigue " + String.format("%.2f", p.needs.fatigue) + " lonely " + String.format("%.2f", p.needs.loneliness), ChatFormatting.GRAY);
-        line(c, "Doing: " + a.mind.currentKey + " — " + a.mind.lastThought + (a.task != null ? " | task " + a.task.type + (a.task.done ? " (done)" : " " + a.task.progress + "/" + a.task.goal) + ", chunks held " + com.adventurersmod.task.ChunkLoading.held(a) : ""), ChatFormatting.AQUA);
+        line(c, "Doing: " + a.mind.currentKey + (a.mind.current != null ? " [" + a.mind.current + "]" : "") + " — " + a.mind.lastThought + (a.task != null ? " | task " + a.task.type + (a.task.done ? " (done)" : " " + a.task.progress + "/" + a.task.goal) + ", chunks held " + com.adventurersmod.task.ChunkLoading.held(a) : ""), ChatFormatting.AQUA);
         for (Dream d : p.dreams) line(c, "Dream: " + d.type + " " + (d.label == null ? "" : d.label) + String.format(" imp %.2f progress %.2f", d.importance, d.progress) + (d.fulfilled ? " (fulfilled)" : d.abandoned ? " (gave up)" : d.failures > 0 ? " failures " + d.failures : ""), ChatFormatting.LIGHT_PURPLE);
         if (a.mind.group != null) line(c, "Group: " + a.mind.group.kind + " phase " + a.mind.group.phase + (a.mind.group.targetName != null ? " target " + a.mind.group.targetName : "") + (a.mind.group.isLeader(a.getUUID()) ? " (leader)" : ""), ChatFormatting.YELLOW);
         int shown = 0;

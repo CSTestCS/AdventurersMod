@@ -283,13 +283,21 @@ public final class DialogueService {
             return true;
         }
         // small talk about the weather, what they're doing, how they feel
-        Proposition topic = Optional.ofNullable(Semantics.weatherFact(level)).orElse(Optional.ofNullable(Semantics.feelFact(a)).orElse(Semantics.doingFact(a)));
+        // small talk: weather, mood, a shared or personal memory, or a dream — whatever this person would bring up
+        List<Proposition> topics = new ArrayList<>();
+        Optional.ofNullable(Semantics.weatherFact(level)).ifPresent(topics::add);
+        Optional.ofNullable(Semantics.feelFact(a)).ifPresent(topics::add);
+        if (a.persona.trait("openness") > 0.4) Optional.ofNullable(Semantics.dreamFact(a)).filter(x -> !ab.told.contains(x.id)).ifPresent(topics::add);
+        int mi = 0; for (MemoryEvent m : a.persona.memories) { Proposition mp = Semantics.memoryFact(a, m, mi++); if (mp != null && !ab.told.contains(mp.id)) topics.add(mp); }
+        if (topics.isEmpty()) topics.add(Semantics.occupationFact(a));
+        Proposition topic = topics.get(a.getRandom().nextInt(topics.size()));
         Map<String, Object> sb = new HashMap<>(); sb.put("topic", topic);
-        Proposition q = Proposition.of("doing").id("q:doing:" + b.getUUID()).arg("agent", Semantics.person(a, b)).arg("value", b.mind.current == null ? "idle" : b.mind.current.verb).aspect(Proposition.Aspect.PROGRESSIVE).build();
+        Proposition q = Proposition.of("like").id("q:like:" + b.getUUID()).arg("experiencer", Semantics.person(a, b)).arg("theme", Semantics.generic(a.persona.interests.isEmpty() ? "work" : a.persona.interests.get(0))).build();
         sb.put("question", q);
         first = generate(a, b, level, withBindings(request(a, b, level, "small_talk"), sb));
         say(a, level, first, radius);
-        DialogueRequest rr = withBindings(request(b, a, level, "answer"), Map.of("answer", Semantics.doingFact(b)));
+        Proposition own = Optional.ofNullable(Semantics.dreamFact(b)).filter(x -> !ba.told.contains(x.id)).orElse(Optional.ofNullable(Semantics.feelFact(b)).orElse(Semantics.occupationFact(b)));
+        DialogueRequest rr = withBindings(request(b, a, level, "answer"), Map.of("answer", own));
         reply = generate(b, a, level, rr);
         delayedSay(b, level, reply, radius, 50);
         double compat = 1 - Math.abs(a.persona.trait("extraversion") - b.persona.trait("extraversion")) * 0.5 - Math.abs(a.persona.trait("agreeableness") - b.persona.trait("agreeableness")) * 0.5;

@@ -12,7 +12,7 @@ public final class Dream {
     public long cooldownUntil;
     public boolean fulfilled, abandoned;
     // build dreams: chosen site, rotation and palette (so the plan stays the same across sessions)
-    public Integer sx, sy, sz; public String rotation, palette;
+    public Integer sx, sy, sz; public String rotation, palette; public int materialRuns;
     public Dream() {}
     public Dream(String type, String target, String label, double importance) { this.type = type; this.target = target; this.label = label; this.importance = importance; }
     public boolean active(long now) { return !fulfilled && !abandoned && now >= cooldownUntil; }

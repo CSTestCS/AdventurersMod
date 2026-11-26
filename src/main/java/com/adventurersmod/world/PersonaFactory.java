@@ -101,7 +101,7 @@ public final class PersonaFactory {
         for (Item it : BuiltInRegistries.ITEM) {
             ItemStack s = new ItemStack(it);
             double w = ItemValues.worth(s);
-            if (w > 6 && w < 60 && (ItemValues.isMeleeWeapon(s) || ItemValues.armorSlot(s) != null || ItemValues.isRanged(s))) good.add(it);
+            if (w > 6 && w < 60 && (ItemValues.isMeleeWeapon(s) || (ItemValues.armorSlot(s) != null && ItemValues.armorScore(s, ItemValues.armorSlot(s)) > 1) || ItemValues.isRanged(s))) good.add(it);
         }
         return good.isEmpty() ? Items.DIAMOND_SWORD : good.get(r.nextInt(good.size()));
     }

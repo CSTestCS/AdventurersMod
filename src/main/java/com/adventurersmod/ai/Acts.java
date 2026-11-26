@@ -113,10 +113,15 @@ public final class Acts {
             else if (r == Body.Result.FAILED) target = null;
             return Status.RUNNING;
         }
+        private final Set<UUID> unreachable = new HashSet<>(); private UUID chasing; private int chaseTicks;
         private boolean collect(ServerLevel level) {
-            List<ItemEntity> drops = a.body.wantedDrops(8);
+            List<ItemEntity> drops = new ArrayList<>(a.body.wantedDrops(8));
+            drops.removeIf(d -> unreachable.contains(d.getUUID()));
             if (drops.isEmpty()) return false;
-            walkTo(drops.get(0), 0.8, 1.0);
+            ItemEntity d = drops.get(0);
+            if (!d.getUUID().equals(chasing)) { chasing = d.getUUID(); chaseTicks = 0; }
+            if (++chaseTicks > 120) { unreachable.add(d.getUUID()); return true; } // stuck in leaves, across water...
+            walkTo(d, 0.8, 1.0);
             return true;
         }
         private BlockPos findTarget(ServerLevel level) {

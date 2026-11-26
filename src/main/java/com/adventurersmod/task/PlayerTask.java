@@ -108,7 +108,7 @@ public final class PlayerTask {
             { verb = inner.verb; timeout = inner.timeout; }
             @Override public void start(ServerLevel l) { inner.start(l); }
             @Override public Status tick(ServerLevel l) {
-                Status s = inner.tick(l);
+                Status s = inner.step(l);
                 if (s == Status.DONE) { progress += type == Type.HUNT ? 2 : type == Type.MINE ? 4 : 8; if (progress >= goal) complete(a, l); }
                 if (s == Status.FAILED && ++failedRuns > 6) { complete(a, l); }
                 return s;
