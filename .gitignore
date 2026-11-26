@@ -1,12 +1,12 @@
 .gradle/
-build/
-out/
-run/
+/build/
+/out/
+/run/
 runs/
 .idea/
 *.iml
 *.ipr
 *.iws
 .vscode/
-bin/
+/bin/
 src/generated/resources/.cache/
