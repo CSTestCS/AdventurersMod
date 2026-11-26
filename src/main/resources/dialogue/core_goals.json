@@ -240,10 +240,9 @@
   {
    "id": "respond_proposal",
    "objective": "agree or disagree with a proposal",
-   "required": [
-    "stance"
-   ],
+   "required": [],
    "optional": [
+    "stance",
     "reason"
    ],
    "triggers": [
